@@ -2,6 +2,17 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Pilot data extracted, first charts
+
+- Extracted every asset, debt and income line for all 20 members (early filing and 2025), sorted them into categories, and drew the two charts.
+- Charts: https://claude.ai/artifact/WBjWhbYUNMtBYzF2Xs8c63 (private to the user). Drive `processed`: `pilot_net_worth.csv`, `pilot_income_2025.csv`, `pilot_lines_classified.csv` (every line, its category, whether counted), `pilot_lines_extracted.csv` (raw lines, including scans typed in by eye).
+- Scripts: `extract_filings.py` -> `build_summary.py` -> `make_charts.py`. Rebuild from `pilot_lines_extracted.csv` in a folder of its own.
+- Rules, with reasons: homes and home loans left out (homes usually need not be listed, their loans often are); loans called only "mortgage" treated as home loans except Lummis's Pinnacle Bank loan (fits listed ranch land); loan guarantees and vehicle loans left out; "over $1,000,000" counted as $1,000,000; unstated pensions left out; income inside retirement accounts and fees paid to charity left out of income. Federal salary added as $174,000.
+- Amended filings used where they replace the original. Doubt: the period dates on Davidson's 2016 amendment look like a typo, and it adds a $1M-$5M payment agreement.
+- Result: 5 of 20 clearly higher (lowest 2025 total above highest early total): Castor, Evans, Suozzi, Kim, Hawley. None clearly lower; 15 overlap. Evans and Hawley only just qualify. 8 of 20 had more outside income than salary in 2025 even at the lowest figures.
+- Not done: a second check of the six typed-in scans; adjustment for inflation or the market; explaining single large changes (e.g. Lummis).
+- Next: user reviews charts and categories, then decide on more members, or on yearly filings for these 20, before any party, state or committee comparison.
+
 ## 2026-12-21: Senate filings collected
 
 - The user accepted the Senate site's terms (no unlawful, commercial, credit-rating or solicitation use of the reports; news media excepted from the commercial ban). Keep to them in anything built from this data.
