@@ -2,6 +2,19 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Disclosure sites tested, House filings collected
+
+- The user added the three sites to the environment's allowed list.
+- House (disclosures-clerk.house.gov): works. Yearly indexes 2008-2026 at `/public_disc/financial-pdfs/{year}FD.zip`; filings at `/public_disc/financial-pdfs/{year}/{DocID}.pdf`.
+- Senate (efdsearch.senate.gov): opens, but searching requires accepting legal terms on use of the reports. Waiting for the user's decision. Covers 2012 onward.
+- OpenSecrets: refuses automated visitors (HTTP 403, Cloudflare check). Decided not to work around it; anything from there must be downloaded by the user.
+- Collected an early and a 2025 filing for each of the 10 House members. 17 of 20 PDFs contain text; the early ones for Castor, DesJarlais and Moolenaar are scans and need OCR or reading by eye.
+- Early filing chosen: new-member report if there is one, else candidate report, else earliest annual report. Castor's is from 2008, though Castor entered in 2007.
+- Watch out: some filings were later amended (e.g. Suozzi, Yakym, Evans); the originals were collected, so amendments must be checked. The index also lists a different Fletcher (Crystal Lee, TX).
+- Senators Baldwin, Rosen, Kim, Lummis and Cotton have earlier House filings in the House index, not yet downloaded.
+- Data: `raw/house_pilot_filings_2026-12-21.zip` in Google Drive (PDFs, indexes, and a list of document numbers).
+- Next: Senate filings; then extract assets, debts and income from the PDFs and agree categories.
+
 ## 2026-12-21: Pilot design and member list
 
 - Decided (user): two charts, not one. (1) Net worth by asset type, debts below zero. (2) Yearly income by source. Reason: net worth is a total at one date; income is a yearly flow.
