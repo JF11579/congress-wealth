@@ -118,10 +118,10 @@ function panel(id,title,rows,L,neg,k,min,max,step){
  rows.forEach(g=>{const r=el("div","row"),w=el("div","who",g[0].member);w.append(el("small",0,`${g[0].party}-${g[0].state}, ${g[0].chamber}`));const m=el("div"),v=el("div","val");
   g.forEach(q=>{m.append(bar(q,L,neg,q.year||2025,`${q.member}, ${q.year||2025}`,k,min,max,ticks));const c=el("div",0,f(q[k[1]]));c.append(el("small",0,`${f(q[k[0]])} to ${f(q[k[2]])}`));v.append(c)});r.append(w,m,v);h.append(r)})}
 const P=[];for(let i=0;i<W.length;i+=2)P.push([W[i],W[i+1]]);P.sort((a,b)=>b[1].net_mid-a[1].net_mid);
-const top=g=>Math.max(...g.map(r=>r.net_high)),nk=["net_low","net_mid","net_high"];
-panel("c1","Widest ranges (scale to $85 million)",P.filter(g=>top(g)>18e6),A,1,nk,-20e6,85e6,20e6);
-panel("c1","Middle group (scale to $18 million)",P.filter(g=>top(g)>5e6&&top(g)<=18e6),A,1,nk,-1e6,18e6,5e6);
-panel("c1","Smaller totals (scale to $4.5 million)",P.filter(g=>top(g)<=5e6),A,1,nk,-.5e6,4.5e6,1e6);
+const top=g=>Math.max(...g.map(r=>r.net_high)),nk=["net_low","net_mid","net_high"],wide=g=>top(g)>18e6||Math.min(...g.map(r=>Math.min(r.net_low,r.Debts)))<-1e6;
+panel("c1","Widest ranges (scale to $85 million)",P.filter(wide),A,1,nk,-20e6,85e6,20e6);
+panel("c1","Middle group (scale to $18 million)",P.filter(g=>!wide(g)&&top(g)>5e6),A,1,nk,-1e6,18e6,5e6);
+panel("c1","Smaller totals (scale to $4.5 million)",P.filter(g=>!wide(g)&&top(g)<=5e6),A,1,nk,-.5e6,4.5e6,1e6);
 const Q=[...I].sort((a,b)=>b.total_mid-a.total_mid).map(r=>[r]),ik=["total_low","total_mid","total_high"];
 panel("c2","Higher incomes (scale to $4.5 million)",Q.filter(g=>g[0].total_high>6e5),N,0,ik,0,4.5e6,1e6);
 panel("c2","Other members (scale to $400,000)",Q.filter(g=>g[0].total_high<=6e5),N,0,ik,0,4e5,1e5);

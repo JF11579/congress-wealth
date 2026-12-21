@@ -11,6 +11,8 @@ Newest entries first. Each entry: what was done, what was decided and why, what 
 - After inflation: Castor, Suozzi and Kim clearly up; Lummis clearly down; Evans and Hawley no longer clear.
 - Market data: Robert Shiller's monthly S&P 500 series (github.com/datasets/s-and-p-500; source copy in Drive `raw`). Monthly averages, so 2014-2025 was checked against published yearly returns quoted in search results: within about 5%. The reference sites themselves are blocked here.
 - Decision: the ranges are too wide to judge most single members, so the next question should be about groups.
+- New Drive folder `plots`: one PNG per chart from `export_plots.js`, plus the full page as HTML. Replace them when the page changes.
+- Fixed: Yakym's bars ran off the scale in the asset chart after the earlier correction.
 - Next: party, state and committee comparison with many more members.
 
 ## 2026-12-21: Years in between added; one correction
