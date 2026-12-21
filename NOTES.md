@@ -2,6 +2,16 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Senate filings collected
+
+- The user accepted the Senate site's terms (no unlawful, commercial, credit-rating or solicitation use of the reports; news media excepted from the commercial ban). Keep to them in anything built from this data.
+- Collected: 2025 annual reports for all 10 senators, as web pages with tables; early reports for each, from the House for Baldwin, Rosen, Kim, Lummis and Cotton, who served there first.
+- Also collected amendments to the early filings where found, House members included (Evans, Suozzi, Moolenaar, Fletcher, Davidson, Yakym). Not yet compared with the originals. Amendments to the 2025 filings were not looked for separately; none showed in the search results.
+- The pilot now has an early and a 2025 filing for all 20 members. Six early filings are scans without text: Castor, DesJarlais, Moolenaar, Baldwin, Lummis, Cotton.
+- "Early" is not always "on arrival": Baldwin's is from 2008, but Baldwin entered in 1999; online House records start in 2008.
+- Data: `raw/senate_pilot_filings_and_amendments_2026-12-21.zip` in Google Drive.
+- Next: extract assets, debts and income, compare amendments with originals, agree categories.
+
 ## 2026-12-21: Disclosure sites tested, House filings collected
 
 - The user added the three sites to the environment's allowed list.
