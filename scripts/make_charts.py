@@ -1,4 +1,4 @@
-"""Build the two-chart web page from the summary CSVs.
+"""Build the chart page from the summary CSVs (build_summary.py and build_years.py).
 
 Usage: python3 scripts/make_charts.py SUMMARY_DIR OUTPUT.html
 The page contains data, so keep it out of the repository.
@@ -8,7 +8,7 @@ from pathlib import Path
 
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Congress wealth pilot</title>
-<meta name="claude:search" content="Two stacked bar charts for a pilot of 20 members of Congress: estimated net worth by asset type in an early filing and in 2025, and 2025 income by source. Built from official financial disclosures, with ranges, exact tables and a list of limits.">
+<meta name="claude:search" content="Charts for a pilot of 20 members of Congress: estimated net worth year by year, net worth by asset type in an early filing and in 2025, 2025 income by source, and outside income by year. Built from official financial disclosures, with ranges, exact tables and a list of limits.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -37,6 +37,9 @@ p{max-width:70ch;margin:0 0 12px}
 .axis{display:grid;grid-template-columns:150px minmax(0,1fr) 170px;gap:0 14px;font-size:13px;color:var(--mute)}.axis div{position:relative;height:22px;margin-left:50px;grid-column:2}.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #tip{position:fixed;z-index:9;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;box-shadow:0 6px 20px #0003;max-width:300px}
 #tip p{margin:0;display:flex;gap:8px;align-items:center}#tip i{width:12px;height:3px;flex:none}#tip strong{min-width:62px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px;margin:22px 0}
+.cell strong{display:block;line-height:1.2}.cell small{color:var(--mute);font-size:13px}.cell svg{display:block;width:100%;height:150px;touch-action:pan-y}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
 details{margin:18px 0}summary{cursor:pointer;font-weight:600;padding:10px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
 li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
@@ -44,6 +47,12 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 </style></head><body>
 <header><div class="in"><h1>__HEAD1__</h1><p>__SUB1__</p></div></header>
 <main class="in">
+<h2>Net worth year by year</h2>
+<p>The line is the estimate and the shaded band runs from the lowest to the highest possible total. A dashed line crosses years with no usable report. Each panel has its own scale, so compare shapes, not heights.</p>
+<div class="grid" id="g1"></div>
+<h3>What drives the biggest moves</h3>
+<ul>__MOVES__</ul>
+<details><summary>Year-by-year table</summary><div class="scroll" id="t3"></div></details>
 <h2>Net worth: early filing and 2025</h2>
 <p>Each colour is a type of asset, drawn at the middle of its reported range. Debts sit left of zero. The dot is estimated net worth; the line under each bar runs from the lowest to the highest possible total.</p>
 <div class="key" id="k1"></div><div id="c1"></div>
@@ -52,8 +61,13 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 <p>__SUB2__</p>
 <div class="key" id="k2"></div><div id="c2"></div>
 <details><summary>Income table, with sources that gave no amount</summary><div class="scroll" id="t2"></div></details>
+<h2>Outside income by year</h2>
+<p>Bars show estimated income from everything except the federal salary. The dashed line is the $174,000 salary. A tall bar often means one large sale. A blank year has no usable yearly report, and each panel has its own scale.</p>
+<div class="grid" id="g2"></div>
 <h2>What these figures leave out</h2>
 <ul>
+<li><strong>27 scanned reports.</strong> Older reports for Castor and Baldwin (2008 to 2012), DesJarlais (2011 and 2012), Lummis (2009 to 2016) and Cotton (2012 to 2018) are images and haven't been read yet.</li>
+<li><strong>Steps can be exaggerated.</strong> When a holding passes $1 million its range becomes $1 million to $5 million, so the estimate jumps from $750,000 to $3 million even if the value barely moved.</li>
 <li><strong>Homes and home loans.</strong> Members usually don't have to list the house they live in, so both are left out. Loans described only as "mortgage" are treated as home loans, except one of Lummis's that fits ranch land listed in the same filing.</li>
 <li><strong>Exact values.</strong> Filings give ranges. A business listed at $5 million to $25 million is drawn at $15 million, which could be far off. Clyde, Kelly and Lummis are the most affected.</li>
 <li><strong>Unlimited ranges.</strong> A spouse's asset can be listed as just "over $1,000,000". Fletcher's spouse's law firm is counted at exactly $1 million in both years, so Fletcher's true total may be higher.</li>
@@ -65,7 +79,7 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 <footer><p>Sources: financial disclosures from the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House Clerk</a> and <a href="https://efdsearch.senate.gov/search/home/">Senate</a>. Six early filings were scans and were typed in by eye. The 20 members were picked at random within party and chamber, and are too few to compare parties, states or committees.</p></footer>
 </main><div id="tip" hidden></div>
 <script>{
-const W=__WEALTH__,I=__INCOME__;
+const W=__WEALTH__,I=__INCOME__,Y=__YEARS__;
 const A=[["Stocks, bonds and funds","blue"],["Retirement accounts","orange"],["Real estate","aqua"],["Private business","yellow"],["Cash","magenta"],["Trusts, insurance and other","green"]],D=["Debts","gray"];
 const N=[["Federal salary","gray"],["Investments","blue"],["Rent and business","aqua"],["Books and royalties","violet"],["Pensions and other jobs","orange"]];
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -95,24 +109,66 @@ panel("c1","Smaller totals (scale to $4.5 million)",P.filter(g=>top(g)<=5e6),A,1
 const Q=[...I].sort((a,b)=>b.total_mid-a.total_mid).map(r=>[r]),ik=["total_low","total_mid","total_high"];
 panel("c2","Higher incomes (scale to $4.5 million)",Q.filter(g=>g[0].total_high>6e5),N,0,ik,0,4.5e6,1e6);
 panel("c2","Other members (scale to $400,000)",Q.filter(g=>g[0].total_high<=6e5),N,0,ik,0,4e5,1e5);
+const NS="http://www.w3.org/2000/svg",sv=(t,a,x)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
+const nice=v=>{const m=10**Math.floor(Math.log10(v));return[1,2,2.5,5,10].map(q=>q*m).find(q=>q>=v)};
+const lab=v=>f(v).replace(".0M","M");
+function mini(id,rows,inc){
+ const c=el("div","cell"),last=rows.at(-1),s=sv("svg",{role:"img",tabindex:0});c.append(el("strong",0,last.member),el("small",0,`${last.party}-${last.state}, ${last.chamber}`),s);$(id).append(c);
+ const K=inc?["outside_low","outside_mid","outside_high"]:["net_low","net_mid","net_high"],R=rows.filter(r=>r[K[1]]!=="");
+ s.setAttribute("aria-label",`${last.member}: `+R.map(r=>`${r.year} ${f(r[K[1]])}`).join(", "));
+ let hot=-1;const draw=()=>{
+  const w=s.clientWidth,h=150,L=46,B=128,T=8,X=v=>L+6+(v-2007)/18*(w-L-14);
+  let hi=nice(Math.max(...R.map(r=>r[inc?K[1]:K[2]]),inc?2e5:1)),lo=inc?0:Math.min(0,...R.map(r=>r[K[0]]));if(lo<0)lo=-nice(-lo);
+  const V=v=>B-(v-lo)/(hi-lo)*(B-T);s.replaceChildren();
+  for(const v of new Set([lo,0,hi])){s.append(sv("line",{x1:L,x2:w,y1:V(v),y2:V(v),stroke:v?"var(--line)":"var(--zero)"}));if(v==0&&lo<0&&V(lo)-V(0)<14)continue;s.append(sv("text",{x:L-5,y:V(v)+4,"text-anchor":"end"},v?lab(v):"$0"))}
+  for(const y of[2007,2016,2025])s.append(sv("text",{x:X(y),y:146,"text-anchor":y==2025?"end":y==2007?"start":"middle"},y));
+  if(inc){const bw=Math.max(3,(w-L-14)/18-2);R.forEach((r,i)=>{const t=Math.min(V(r[K[1]]),B-1.5);s.append(sv("rect",{x:X(r.x)-bw/2,y:t,width:bw,height:B-t,rx:Math.min(2,(B-t)/2),fill:"var(--blue)",opacity:hot<0||hot==i?1:.45}))});s.append(sv("line",{x1:L,x2:w,y1:V(174000),y2:V(174000),stroke:"var(--mute)","stroke-width":1.5,"stroke-dasharray":"6 4"}))}
+  else{const runs=[];R.forEach((r,i)=>{if(i&&r.x-R[i-1].x<=1)runs.at(-1).push(r);else runs.push([r])});
+   runs.forEach((g,i)=>{if(i){const a=runs[i-1].at(-1),b=g[0];s.append(sv("line",{x1:X(a.x),y1:V(a[K[1]]),x2:X(b.x),y2:V(b[K[1]]),stroke:"var(--mute)","stroke-width":1.5,"stroke-dasharray":"2 4"}))}
+    if(g.length>1){s.append(sv("path",{d:"M"+g.map(r=>X(r.x)+","+V(r[K[2]])).join("L")+"L"+[...g].reverse().map(r=>X(r.x)+","+V(r[K[0]])).join("L")+"Z",fill:"var(--blue)",opacity:.18}),sv("path",{d:"M"+g.map(r=>X(r.x)+","+V(r[K[1]])).join("L"),fill:"none",stroke:"var(--blue)","stroke-width":2,"stroke-linejoin":"round"}))}
+    else s.append(sv("line",{x1:X(g[0].x),x2:X(g[0].x),y1:V(g[0][K[0]]),y2:V(g[0][K[2]]),stroke:"var(--blue)","stroke-width":5,opacity:.3}),sv("circle",{cx:X(g[0].x),cy:V(g[0][K[1]]),r:4,fill:"var(--blue)"}))});
+   const e=R[hot<0?R.length-1:hot];if(hot>=0)s.append(sv("line",{x1:X(e.x),x2:X(e.x),y1:T,y2:B,stroke:"var(--mute)"}));s.append(sv("circle",{cx:X(e.x),cy:V(e[K[1]]),r:4.5,fill:"var(--blue)",stroke:"var(--bg)","stroke-width":2}))}
+  s._X=X};
+ const go=(i,ev)=>{hot=i;draw();const r=R[i],b=s.getBoundingClientRect();tip.replaceChildren(el("strong",0,`${r.member}, ${r.report=="mid-year"?"during":"end of"} ${r.year}`),el("p",0,f(r[K[1]])+(inc?" outside income":" estimate")),el("p",0,`Possible ${f(r[K[0]])} to ${f(r[K[2]])}`));tip.hidden=false;const x=b.left+s._X(r.x);tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,x+12))+"px";tip.style.top=Math.max(8,b.top-tip.offsetHeight+6)+"px"};
+ s.onpointermove=e=>{const x=e.clientX-s.getBoundingClientRect().left;let k=0;R.forEach((r,i)=>{if(Math.abs(s._X(r.x)-x)<Math.abs(s._X(R[k].x)-x))k=i});go(k)};
+ s.onfocus=()=>{if(hot<0)go(R.length-1)};s.onkeydown=e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();go(Math.max(0,Math.min(R.length-1,hot+d)))}};
+ s.onpointerleave=s.onblur=()=>{hot=-1;tip.hidden=true;draw()};
+ const ro=new ResizeObserver(draw);ro.observe(s);draw()}
+const order=P.map(g=>g[0].member),by=m=>Y.filter(r=>r.member==m);
+order.forEach(m=>mini("g1",by(m),0));order.forEach(m=>mini("g2",by(m),1));
 const table=(id,H,R)=>{const t=el("table"),h=el("tr");H.forEach(x=>h.append(el("th",0,x)));t.append(h);R.forEach(r=>{const q=el("tr");r.forEach(x=>q.append(el("td",0,x)));t.append(q)});$(id).append(t)};
 const n=x=>Number(x).toLocaleString("en-US");
 table("t1",["Member","Year",...A.map(a=>a[0]),"Debts","Lowest","Estimate","Highest"],P.flat().map(r=>[r.member,r.year,...A.map(a=>n(r[a[0]])),n(r.Debts),...nk.map(k=>n(r[k]))]));
 table("t2",["Member",...N.map(a=>a[0]),"Lowest","Estimate","Highest","No amount given"],Q.flat().map(r=>[r.member,...N.map(a=>n(r[a[0]])),...ik.map(k=>n(r[k])),r.amount_not_disclosed||"\u2013"]));
+table("t3",["Member","Year","Lowest","Estimate","Highest","Outside income, estimate","Report"],order.flatMap(by).map(r=>[r.member,r.year,...nk.map(k=>n(r[k])),r.outside_mid===""?"\u2013":n(r.outside_mid),r.report=="mid-year"?"Part-year form":"Year-end"]));
 }</script></body></html>'''
+
+
+MOVES = [  # checked line by line against the filings, 2026-12-21
+    ("Suozzi", "The estimate doubles from $5.1 million in 2023 to $10.2 million in 2024. Most of that is Nvidia shares moving into the $1 million to $5 million range in two accounts."),
+    ("Lummis", "The swings follow bank debt. A loan of $5 million to $25 million is listed in 2019 and 2020, is gone in 2021, and one of the same size appears in 2025."),
+    ("Evans", "The whole rise falls between a 2015 campaign form listing three assets and the 2017 report. It may partly reflect fuller reporting. The estimate has drifted down since."),
+    ("Hawley", "The step up in 2019 is mostly a spouse's one-third share of a ranch, listed only as over $1 million that year."),
+    ("Tuberville", "The fall in 2024 is mostly steel and technology shares, led by Cleveland-Cliffs, that were listed in 2023 and largely gone a year later."),
+]
 
 
 def load(p):
     rows = list(csv.DictReader(open(p, encoding="utf-8")))
     for r in rows:
         for k, v in r.items():
-            if k not in ("member", "chamber", "party", "state", "when", "amount_not_disclosed"):
+            if v == "" or k in ("report", "source_filing"):
+                continue
+            if k == "x":
+                r[k] = float(v)
+            elif k not in ("member", "chamber", "party", "state", "when", "amount_not_disclosed"):
                 r[k] = int(v)
     return rows
 
 
 def main(src, out):
     w, i = load(Path(src) / "pilot_net_worth.csv"), load(Path(src) / "pilot_income_2025.csv")
+    y = load(Path(src) / "pilot_by_year.csv")
     pairs = list(zip(w[::2], w[1::2]))
     up = [b["member"] for a, b in pairs if b["net_low"] > a["net_high"]]
     down = [b["member"] for a, b in pairs if b["net_high"] < a["net_low"]]
@@ -125,7 +181,8 @@ def main(src, out):
         "__SUB1__": f"{names(up)} each have a lowest possible 2025 net worth above the highest possible figure in their early filing. For the rest the ranges overlap, so the filings can't prove a rise or a fall. Homes are left out.",
         "__HEAD2__": f"{words[len(more)]} households took in more from outside than from Congress in 2025",
         "__SUB2__": f"That holds even at the lowest possible figures for {names(more)}. Most of it is investments, rent and business income. Figures are before tax, include spouses' investments, and can include one-time asset sales. Every member's federal salary was $174,000.",
-        "__WEALTH__": json.dumps(w).replace("<", "\\u003c"), "__INCOME__": json.dumps(i).replace("<", "\\u003c")}
+        "__MOVES__": "".join(f"<li><strong>{a}.</strong> {b}</li>" for a, b in MOVES),
+        "__YEARS__": json.dumps(y), "__WEALTH__": json.dumps(w).replace("<", "\\u003c"), "__INCOME__": json.dumps(i).replace("<", "\\u003c")}
     t = TEMPLATE
     for k, v in rep.items():
         t = t.replace(k, v)

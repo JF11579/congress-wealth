@@ -2,6 +2,16 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Years in between added; one correction
+
+- Correction: the first charts counted Yakym's own home in 2025. Net worth estimate is $5.0M, not $5.7M. No headline result changed. Older copies in Drive are renamed "OUTDATED ...".
+- Downloaded every House and Senate yearly report and amendment for the 20 members (321 reports) with `collect_years.py`. Drive `raw`: `yearly_filings_2007-2025_part1of5.zip` to `part5of5.zip` (split because the Drive connector takes about 7 MB at most).
+- `build_years.py` -> Drive `processed/pilot_by_year.csv` (190 member-years, net worth range and outside income); all lines in `pilot_lines_extracted_all_years.csv`. Same chart page, two new sections.
+- Rules added: the last report filed for a year wins (amendments compared were complete refilings; Davidson's first 2019 report was $54M, corrected to $4M). Income leaves out the House salary when listed and withdrawals or rollovers of own retirement savings. Income is blank for new-member forms, which cover odd periods. Kim's rental house (2021-22) left out with its loan, as the two loans can't be told apart.
+- Every large jump was traced to its lines. Suozzi 2024: Nvidia. Lummis: a $5M-$25M bank loan listed 2019-20, gone 2021, another in 2025. Hawley 2019: spouse's ranch share. Tuberville 2024: shares gone. Evans: whole rise is between a sparse 2015 campaign form and the 2017 report, so may be fuller reporting.
+- Not done: 27 scanned reports, never read: Castor and Baldwin 2008-12, DesJarlais 2011-12, Lummis 2009-16, Cotton 2012-18. The six scans typed in earlier still have no second check. Not adjusted for inflation or the market.
+- Next: read the scans, or compare growth with the stock market, before adding members.
+
 ## 2026-12-21: Pilot data extracted, first charts
 
 - Extracted every asset, debt and income line for all 20 members (early filing and 2025), sorted them into categories, and drew the two charts.
