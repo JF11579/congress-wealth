@@ -2,6 +2,17 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Compared with the stock market
+
+- `compare_market.py` asks what each starting net worth would be at the end of 2025 if all of it had been in an S&P 500 fund (dividends reinvested, no fees or tax, nothing added or spent). Result: Drive `processed/pilot_vs_market.csv`; new first section on the chart page.
+- Rule: "clearly" ahead or behind only when the two ranges don't touch. Nobody is clearly ahead. Clearly behind: Smith, Tuberville, Baldwin, DesJarlais, Lummis, Cotton. The other 14 can't be settled.
+- Estimates above the market: Kim, Castor, Suozzi, Yakym, Hawley (level). Saving about $91K, $136K and $232K a year would explain Kim, Castor and Suozzi, so the lead is not evidence of anything unusual.
+- Sturdiness: Smith and Tuberville hold from every start year. Cotton flips if returns are 7% lower. DesJarlais and Lummis are behind only from their scanned first filing. Evans is behind if measured from 2016-2019.
+- After inflation: Castor, Suozzi and Kim clearly up; Lummis clearly down; Evans and Hawley no longer clear.
+- Market data: Robert Shiller's monthly S&P 500 series (github.com/datasets/s-and-p-500; source copy in Drive `raw`). Monthly averages, so 2014-2025 was checked against published yearly returns quoted in search results: within about 5%. The reference sites themselves are blocked here.
+- Decision: the ranges are too wide to judge most single members, so the next question should be about groups.
+- Next: party, state and committee comparison with many more members.
+
 ## 2026-12-21: Years in between added; one correction
 
 - Correction: the first charts counted Yakym's own home in 2025. Net worth estimate is $5.0M, not $5.7M. No headline result changed. Older copies in Drive are renamed "OUTDATED ...".

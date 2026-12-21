@@ -1,4 +1,4 @@
-"""Build the chart page from the summary CSVs (build_summary.py and build_years.py).
+"""Build the chart page from the summary CSVs (build_summary.py, build_years.py and compare_market.py).
 
 Usage: python3 scripts/make_charts.py SUMMARY_DIR OUTPUT.html
 The page contains data, so keep it out of the repository.
@@ -8,7 +8,7 @@ from pathlib import Path
 
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Congress wealth pilot</title>
-<meta name="claude:search" content="Charts for a pilot of 20 members of Congress: estimated net worth year by year, net worth by asset type in an early filing and in 2025, 2025 income by source, and outside income by year. Built from official financial disclosures, with ranges, exact tables and a list of limits.">
+<meta name="claude:search" content="Charts for a pilot of 20 members of Congress: growth compared with the stock market, estimated net worth year by year, net worth by asset type in an early filing and in 2025, 2025 income by source, and outside income by year. Built from official financial disclosures, with ranges, exact tables and a list of limits.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -39,6 +39,8 @@ p{max-width:70ch;margin:0 0 12px}
 #tip p{margin:0;display:flex;gap:8px;align-items:center}#tip i{width:12px;height:3px;flex:none}#tip strong{min-width:62px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:26px 22px;margin:22px 0}
 .cell strong{display:block;line-height:1.2}.cell small{color:var(--mute);font-size:13px}.cell svg{display:block;width:100%;height:150px;touch-action:pan-y}
+.mk{position:relative;height:30px;margin-left:0;overflow:hidden;border-radius:4px}.mk i,.mk b,.mk u,.mk s{position:absolute}.mk i{top:3px;bottom:3px;background:light-dark(#d9d9d9,#444)}.mk b{top:10px;height:10px;background:var(--blue);border-radius:4px;min-width:4px}.mk u{top:9px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--blue);border:2px solid var(--bg)}.mk s{top:0;bottom:0;width:2px;background:var(--ink)}
+.row .mk:focus-visible{outline:2px solid var(--blue)}.axis.m div{margin-left:0}@media(max-width:700px){#c3 .row,.axis.m{grid-template-columns:minmax(0,1fr) 84px}.axis.m span:nth-child(even){display:block}}
 svg text{font:13px Inter,system-ui,sans-serif;fill:var(--mute)}
 details{margin:18px 0}summary{cursor:pointer;font-weight:600;padding:10px 0}
 .scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
@@ -47,6 +49,19 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 </style></head><body>
 <header><div class="in"><h1>__HEAD1__</h1><p>__SUB1__</p></div></header>
 <main class="in">
+<h2>Compared with the stock market</h2>
+<p>Suppose each member's whole starting net worth had gone into a fund tracking the S&amp;P 500, with dividends reinvested and nothing added or spent. The vertical line is where that would stand at the end of 2025. Blue is the member's actual net worth on the same scale, so a dot at 50% means half the market result.</p>
+<div class="key"><span><i style="background:light-dark(#d9d9d9,#444)"></i>Possible market result</span><span><i style="background:var(--blue)"></i>Possible actual net worth, with estimate as a dot</span></div>
+<div id="c3"></div>
+<p style="margin-top:16px">Clearly ahead or behind means the blue and gray ranges don't touch. Bars that reach either edge continue past the scale.</p>
+<h3>How to read this</h3>
+<ul>
+<li><strong>It is a tough yardstick.</strong> Stocks rose far more than cash, land or bonds over these years, and most members held a mix. Falling behind the market is normal for anyone who isn't fully in stocks.</li>
+<li><strong>It ignores saving and spending.</strong> Money saved from pay lifts the blue bar, and money spent or given away lowers it. Filings don't show either.</li>
+<li><strong>Savings could explain the leaders.</strong> The gap between the two estimates would close if the household had invested about __SAVE__.</li>
+<li><strong>Some results are firmer than others.</strong> Smith and Tuberville are behind from every starting year tested. Baldwin is behind from the start and from four of ten later years. Evans can't be judged from a sparse 2015 campaign form, but is behind when measured from 2016, 2017, 2018 or 2019. DesJarlais, Lummis and Cotton are behind only from their first filing, which is a scan typed in by eye, and Cotton's result flips if market returns are slightly lower than assumed.</li>
+</ul>
+<details><summary>Market comparison table</summary><div class="scroll" id="t4"></div></details>
 <h2>Net worth year by year</h2>
 <p>The line is the estimate and the shaded band runs from the lowest to the highest possible total. A dashed line crosses years with no usable report. Each panel has its own scale, so compare shapes, not heights.</p>
 <div class="grid" id="g1"></div>
@@ -67,6 +82,7 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 <h2>What these figures leave out</h2>
 <ul>
 <li><strong>27 scanned reports.</strong> Older reports for Castor and Baldwin (2008 to 2012), DesJarlais (2011 and 2012), Lummis (2009 to 2016) and Cotton (2012 to 2018) are images and haven't been read yet.</li>
+<li><strong>Market data.</strong> Market and price figures come from Robert Shiller's monthly S&amp;P 500 series, which uses monthly averages. No fees or taxes are taken off.</li>
 <li><strong>Steps can be exaggerated.</strong> When a holding passes $1 million its range becomes $1 million to $5 million, so the estimate jumps from $750,000 to $3 million even if the value barely moved.</li>
 <li><strong>Homes and home loans.</strong> Members usually don't have to list the house they live in, so both are left out. Loans described only as "mortgage" are treated as home loans, except one of Lummis's that fits ranch land listed in the same filing.</li>
 <li><strong>Exact values.</strong> Filings give ranges. A business listed at $5 million to $25 million is drawn at $15 million, which could be far off. Clyde, Kelly and Lummis are the most affected.</li>
@@ -79,7 +95,7 @@ li{margin-bottom:8px;max-width:72ch}footer{padding:0 0 48px}a{color:inherit}
 <footer><p>Sources: financial disclosures from the <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House Clerk</a> and <a href="https://efdsearch.senate.gov/search/home/">Senate</a>. Six early filings were scans and were typed in by eye. The 20 members were picked at random within party and chamber, and are too few to compare parties, states or committees.</p></footer>
 </main><div id="tip" hidden></div>
 <script>{
-const W=__WEALTH__,I=__INCOME__,Y=__YEARS__;
+const W=__WEALTH__,I=__INCOME__,Y=__YEARS__,K=__MARKET__;
 const A=[["Stocks, bonds and funds","blue"],["Retirement accounts","orange"],["Real estate","aqua"],["Private business","yellow"],["Cash","magenta"],["Trusts, insurance and other","green"]],D=["Debts","gray"];
 const N=[["Federal salary","gray"],["Investments","blue"],["Rent and business","aqua"],["Books and royalties","violet"],["Pensions and other jobs","orange"]];
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
@@ -140,6 +156,17 @@ const table=(id,H,R)=>{const t=el("table"),h=el("tr");H.forEach(x=>h.append(el("
 const n=x=>Number(x).toLocaleString("en-US");
 table("t1",["Member","Year",...A.map(a=>a[0]),"Debts","Lowest","Estimate","Highest"],P.flat().map(r=>[r.member,r.year,...A.map(a=>n(r[a[0]])),n(r.Debts),...nk.map(k=>n(r[k]))]));
 table("t2",["Member",...N.map(a=>a[0]),"Lowest","Estimate","Highest","No amount given"],Q.flat().map(r=>[r.member,...N.map(a=>n(r[a[0]])),...ik.map(k=>n(r[k])),r.amount_not_disclosed||"\u2013"]));
+{const c=$("c3"),mx=350,pc=(v,r)=>100*v/r.market_mid,cl=v=>Math.max(0,Math.min(mx,v))/mx*100,nm={ahead:"Clearly ahead",behind:"Clearly behind",overlap:"Can't tell"};
+K.sort((a,b)=>b.now_mid/b.market_mid-a.now_mid/a.market_mid);
+const ax=el("div","axis m"),ad=el("div");for(const v of[0,100,200,300]){const q=el("span",0,v==100?"Market":v+"%");q.style.left=v/mx*100+"%";if(!v)q.style.transform="none";ad.append(q)}ax.append(ad);c.append(ax);
+for(const r of K){const w=el("div","row"),n=el("div","who",r.member);n.append(el("small",0,`${r.party}-${r.state}, since ${r.start.slice(0,4)}`));
+ const m=el("div","mk");m.tabIndex=0;m.setAttribute("role","img");m.setAttribute("aria-label",`${r.member}: ${nm[r.vs_market]}. Actual ${f(r.now_mid)}, market ${f(r.market_mid)}`);
+ const put=(t,a,b)=>{const e=el(t);e.style.left=cl(a)+"%";if(b!=null)e.style.width=cl(b)-cl(a)+"%";m.append(e)};
+ put("i",pc(r.market_low,r),pc(r.market_high,r));put("s",100);put("b",pc(r.now_low,r),pc(r.now_high,r));put("u",Math.max(3,pc(r.now_mid,r)));
+ const v=el("div","val",nm[r.vs_market]);v.append(el("br"),el("small",0,`${f(r.now_mid)} vs ${f(r.market_mid)}`));
+ const show=()=>{tip.replaceChildren(el("strong",0,`${r.member}, since ${r.start.slice(0,4)}`),el("p",0,`Start ${f(r.start_mid)}`),el("p",0,`Actual 2025: ${f(r.now_mid)} (${f(r.now_low)} to ${f(r.now_high)})`),el("p",0,`Market result: ${f(r.market_mid)} (${f(r.market_low)} to ${f(r.market_high)})`));tip.hidden=false;const b=m.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-tip.offsetWidth-8,b.left+20))+"px";tip.style.top=Math.max(8,b.top-tip.offsetHeight-6)+"px"};
+ m.onpointerenter=m.onfocus=show;m.onpointerleave=m.onblur=()=>tip.hidden=true;w.append(n,m,v);c.append(w)}
+table("t4",["Member","Start","Starting estimate","Market multiple","Market result, low","Market result, estimate","Market result, high","2025 lowest","2025 estimate","2025 highest","Against market","Against inflation"],K.map(r=>[r.member,r.start,n(r.start_mid),r.market_multiple,...["market_low","market_mid","market_high","now_low","now_mid","now_high"].map(k=>n(r[k])),nm[r.vs_market],nm[r.vs_inflation]]));}
 table("t3",["Member","Year","Lowest","Estimate","Highest","Outside income, estimate","Report"],order.flatMap(by).map(r=>[r.member,r.year,...nk.map(k=>n(r[k])),r.outside_mid===""?"\u2013":n(r.outside_mid),r.report=="mid-year"?"Part-year form":"Year-end"]));
 }</script></body></html>'''
 
@@ -169,6 +196,13 @@ def load(p):
 def main(src, out):
     w, i = load(Path(src) / "pilot_net_worth.csv"), load(Path(src) / "pilot_income_2025.csv")
     y = load(Path(src) / "pilot_by_year.csv")
+    k = []
+    for q in csv.DictReader(open(Path(src) / "pilot_vs_market.csv")):
+        k.append({c: float(v) if c.startswith(("start_", "market_", "now_")) else v for c, v in q.items()})
+    ahead, behind = ([q["member"] for q in k if q["vs_market"] == t] for t in ("ahead", "behind"))
+    assert not ahead and behind, "headline assumes nobody is clearly ahead"
+    save = {q["member"]: f"${round(int(q['yearly_saving_to_close_gap']), -3):,} a year" for q in k if q["yearly_saving_to_close_gap"]}
+    print("behind", behind, "| estimate above market", save)
     pairs = list(zip(w[::2], w[1::2]))
     up = [b["member"] for a, b in pairs if b["net_low"] > a["net_high"]]
     down = [b["member"] for a, b in pairs if b["net_high"] < a["net_low"]]
@@ -177,8 +211,10 @@ def main(src, out):
     words = "No One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
     names = lambda L: ", ".join(L[:-1]) + " and " + L[-1]
     rep = {
-        "__HEAD1__": f"{words[len(up)]} of 20 members are clearly richer on paper",
-        "__SUB1__": f"{names(up)} each have a lowest possible 2025 net worth above the highest possible figure in their early filing. For the rest the ranges overlap, so the filings can't prove a rise or a fall. Homes are left out.",
+        "__HEAD1__": "No member clearly beat the stock market",
+        "__SUB1__": f"{words[len(up)]} of the 20 are clearly richer on paper than in their early filing: {names(up)}. But none clearly did better than an ordinary stock fund would have, and {words[len(behind)].lower()} clearly did worse. For the rest, the filings are too vague to tell. Homes are left out.",
+        "__SAVE__": f"{save['Castor']} for Castor, {save['Suozzi']} for Suozzi and {save['Kim']} for Kim. Yakym's estimate also leads, but their range is far too wide to rely on",
+        "__MARKET__": json.dumps(k),
         "__HEAD2__": f"{words[len(more)]} households took in more from outside than from Congress in 2025",
         "__SUB2__": f"That holds even at the lowest possible figures for {names(more)}. Most of it is investments, rent and business income. Figures are before tax, include spouses' investments, and can include one-time asset sales. Every member's federal salary was $174,000.",
         "__MOVES__": "".join(f"<li><strong>{a}.</strong> {b}</li>" for a, b in MOVES),
