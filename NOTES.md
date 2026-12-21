@@ -2,6 +2,17 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-21: Plan for the larger comparison (proposed, not yet approved)
+
+- Who: everyone who first entered Congress 2013-2022 and served at least 4 years. 350 people: 198 R, 149 D, 3 I; 320 started in the House, 30 in the Senate. 122 have left; they are included so the study isn't only about those who stayed.
+- Why those years: House electronic filing starts about 2013. 283 of the 320 House entrants have a readable report near both start and end; 37 have paper at one end or both. Senate share not checked yet.
+- Reports: first and last year-end report each (about 700), not every year.
+- Measure: yearly growth in net worth minus the market's over the same years. Also report growth after inflation and outside income.
+- Main test, fixed in advance: Republicans vs Democrats, adjusted for starting wealth, start year and chamber. Then committees with money influence: Ways and Means, Financial Services, Energy and Commerce, Appropriations, Armed Services, and Senate Finance and Banking. Committee history comes from dated versions of the congress-legislators lists, late 2012 on.
+- What it can detect, from the pilot's spread (rough, only 20 people): party gap of about 3-4 points a year; a committee holding 10% of members, about 5-6 points, more after allowing for several tests. Smaller gaps would be missed.
+- States: 48 states but only 11 with 10 or more members, so no state ranking. Compare regions or state income instead.
+- Stage 1: 50 random members from the list, to see how well the automatic sorting copes; hand-check a sample. Stage 2: the rest. Stage 3: analysis.
+
 ## 2026-12-21: Compared with the stock market
 
 - `compare_market.py` asks what each starting net worth would be at the end of 2025 if all of it had been in an S&P 500 fund (dividends reinvested, no fees or tax, nothing added or spent). Result: Drive `processed/pilot_vs_market.csv`; new first section on the chart page.
