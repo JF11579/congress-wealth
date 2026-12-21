@@ -2,7 +2,15 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
-## 2026-12-21: Plan for the larger comparison (proposed, not yet approved)
+## 2026-12-21: Stopping point
+
+- The user OK'd the larger-comparison plan below. The 50-member trial has not been started.
+- Start here next time: pick 50 at random from the 350 (fixed random seed), collect first and last year-end reports, extract, hand-check a sample, report the error rate before doing the rest. Check how many of the 30 Senate entrants have readable reports.
+- Everything needed is in this repository and Drive (`raw`, `processed`, `plots`). The six scans typed in by hand are the `scan_...` rows in `processed/pilot_lines_extracted.csv`. House yearly indexes can be downloaded again from the House Clerk.
+- The user accepted the Senate site's terms on 2026-12-21. Leave about 3 seconds between Senate requests; faster got refused.
+- Chart page (private to the user): https://claude.ai/artifact/WBjWhbYUNMtBYzF2Xs8c63
+
+## 2026-12-21: Plan for the larger comparison (approved)
 
 - Who: everyone who first entered Congress 2013-2022 and served at least 4 years. 350 people: 198 R, 149 D, 3 I; 320 started in the House, 30 in the Senate. 122 have left; they are included so the study isn't only about those who stayed.
 - Why those years: House electronic filing starts about 2013. 283 of the 320 House entrants have a readable report near both start and end; 37 have paper at one end or both. Senate share not checked yet.
