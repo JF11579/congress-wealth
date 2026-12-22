@@ -93,6 +93,11 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <div class="key"><span><i style="background:var(--blue);border-radius:50%;width:12px"></i>On the committee</span><span><i style="box-shadow:inset 0 0 0 2px var(--gray);border-radius:50%;width:12px"></i>Not on it</span></div>
 <div id="own" style="margin-top:12px"></div>
 <p class="sm" style="margin-top:14px">House Financial Services is the nearest to a real difference, but luck could explain it once six committees are tested. __CASES__ individual cases exist of someone owning shares in an industry their committee oversees. That is legal and was disclosed; it shows a possible conflict of interest, not wrongdoing.</p>
+
+<h2>The shares they buy don't clearly beat the ones they sell</h2>
+<p>If members traded on an edge, the shares they buy should do better afterward than the shares they sell. Right of zero means the purchases did better, in percentage points against the S&amp;P 500. The dot is the average member and the line is the likely range. Only people with at least 10 purchases and 10 sales count, __TRADERS__ for the 12-month test.</p>
+<div id="trades"></div>
+<p class="sm" style="margin-top:14px">Based on __BUYS__ purchases and __SELLS__ sales from 2012 on. With every trade counted equally the 12-month gap is __POOL__ points (__POLO__ to __POHI__), but __BUSY__ of the trades come from five people, and the shares did no better than if bought on other days. Purchases in industries a member's own committee oversees didn't clearly do better than their other purchases. About a fifth of trades have no price, mostly in companies since bought or closed, and paper reports are missing. This is about the group, so it can't clear or accuse any one person.</p>
 </div>
 
 <div class="look"><div class="in"><h2>Look up a member</h2>
@@ -106,9 +111,9 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <li><strong>What counts took judgment.</strong> Written rules alone got 12% of new members clearly wrong. About 1,060 unclear entries were then read by hand and the errors found were fixed, but some may remain.</li>
 <li><strong>35 of the 350 people are missing</strong> because they lacked two usable reports to compare. One more, Valadao, is left out of growth figures because the report doesn't show whether two dairies' values are after their large loans.</li>
 <li><strong>A small party or committee effect could still exist.</strong> The party gap is most likely between __PLO__ and __PHI__ points a year.</li>
-<li><strong>Holdings are at year's end,</strong> so well-timed trades wouldn't show.</li>
+<li><strong>Holdings are at year's end.</strong> Trades come from separate reports, which give the date and a dollar range but not the reason.</li>
 </ul></div></main>
-<footer><div class="in sm">Sources: financial disclosures from the Clerk of the House and the US Senate; committee lists from the unitedstates/congress-legislators project; Robert Shiller's S&amp;P 500 series; Census Bureau household income by state, 2019, and household wealth by state; Federal Reserve Distributional Financial Accounts, from FRED. Built __TODAY__.</div></footer>
+<footer><div class="in sm">Sources: financial disclosures from the Clerk of the House and the US Senate; committee lists from the unitedstates/congress-legislators project; Robert Shiller's S&amp;P 500 series; Census Bureau household income by state, 2019, and household wealth by state; Federal Reserve Distributional Financial Accounts, from FRED; share prices from a public copy of Yahoo Finance data. Built __TODAY__.</div></footer>
 <div id="tip" hidden></div>
 <script>
 {const D=__DATA__,$=i=>document.getElementById(i),P=D.people,tip=$('tip');
@@ -137,7 +142,7 @@ sv.addEventListener('pointermove',near);sv.addEventListener('pointerdown',near);
 // ranges
 const range=(id,a)=>{const lo=-10,hi=10,x=v=>(v-lo)/(hi-lo)*100,T=[-10,-5,0,5,10],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
 $(id).innerHTML=`<div class="r ax" style="border:0"><span></span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v>0?'+':v<0?'−':''}${Math.abs(v)}</span>`).join('')}</div><span class="v">Gap</span></div>`+a.map(q=>`<div class="r"><div>${E(q.n)}<small>${E(q.d)}</small></div><div class="t">${g}<u style="left:${x(q.l)}%;width:${x(q.h)-x(q.l)}%"></u><i style="left:${x(q.m)}%"></i></div><div class="v">${S(q.m)}<small>${S(q.l)} to ${S(q.h)}</small></div></div>`).join('')};
-range('gaps',D.gaps);range('regs',D.regs);range('house',D.house);
+range('gaps',D.gaps);range('regs',D.regs);range('house',D.house);range('trades',D.trades);
 {const x=v=>(v+12)/12*100,T=[-12,-9,-6,-3,0],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
 $('inc').innerHTML=`<div class="r ax" style="border:0"><span>State income</span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v?'−'+-v:0}</span>`).join('')}</div><span class="v">Typical</span></div>`+D.inc.map(q=>`<div class="r"><div>${E(q.n)}<small>${q.k} people</small></div><div class="t">${g}<em style="left:${x(q.m)}%;width:${100-x(q.m)}%;height:12px;top:5px;border-radius:4px 0 0 4px;background:var(--blue)"></em></div><div class="v">${S(q.m)}</div></div>`).join('')}
 const bars=(a,id)=>{const m=Math.max(...a.map(q=>q[1]));$(id).innerHTML=a.map(q=>`<div class="b"><span>${E(q[0])}</span><i style="width:${q[1]/m*100}%"></i><span>${q[1]}</span></div>`).join('')};
@@ -166,7 +171,7 @@ $('who').addEventListener('input',card);$('who').value='__FIRST__';card();$('who
 
 def main(folder, cohort_csv, output):
     people = {r["bioguide"]: r for r in csv.DictReader(open(cohort_csv))}
-    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings", "region_comparison", "state_income_checks", "household_comparison")}
+    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings", "region_comparison", "state_income_checks", "household_comparison", "trade_comparison")}
     mix, debts = defaultdict(lambda: [0] * len(CATS)), Counter()
     for r in csv.DictReader(open(f"{folder}/cohort_lines.csv")):
         if r["end"] == "last" and r["counted"] == "True":
@@ -219,18 +224,24 @@ def main(folder, cohort_csv, output):
              re.finditer(r"\n  (\(a\) everyone|next 40%|next 9%|top 1%): (\d+) people, typical ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", text["household_comparison"])]
     assert len(house) == 4
     ratio = re.search(r"all groups: .*ratio ([\d.]+) \(([\d.]+) to ([\d.]+)\)", text["household_comparison"])
+    tr = text["trade_comparison"]
+    rows = {"1 month": "After 1 month", "3 months": "After 3 months", "6 months": "After 6 months", "MAIN, purchases minus sales": "After 12 months (main test)"}
+    trades = [dict(n=n, d=f"{m[1]} people", m=float(m[2]), l=float(m[3]), h=float(m[4])) for k, n in rows.items()
+              for m in [re.search(re.escape(k) + r": (\d+) people, average ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", tr)]]
+    pool = re.search(r"pooled: .*gap ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", tr)
     slope = re.search(r"per \$10,000 of state income:" + triple, text["region_comparison"])
     first = next(p for p in out if p["n"].startswith("Suozzi")) if any(p["n"].startswith("Suozzi") for p in out) else out[0]
     sign = lambda v: f"{v:+.1f}".replace("-", "−")
     cases = sum(1 for _ in csv.DictReader(open(f"{folder}/full350_committee_share_matches.csv")))
     fill = dict(N=len(out), MED=sign(med(g)), REAL=sign(real) + "%", AHEAD=f"{sum(v > 0 for v in g) / len(g):.0%}", G=sum(p["g"] is not None and p["p"] != "Independent" for p in out),
                 SHARES=re.search(r"listed company: \d+ \((\d+%)\)", st)[1], M=re.search(r"^(\d+) members", st)[1], FUNDS=re.search(r"own a fund: (\d+)", st)[1],
-                CASES=cases, **{k: f"{float(ratio[i]):.0%}" for i, k in ((1, "RATIO"), (2, "RLO"), (3, "RHI"))}, SLOPE=sign(float(slope[1])), SLO=sign(float(slope[2])), SHI=sign(float(slope[3])), PLO=sign(gaps[0]["l"]), PHI=sign(gaps[0]["h"]), TODAY=f"{date.today():%B} {date.today().day}, {date.today().year}",
+                CASES=cases, TRADERS=trades[-1]["d"], POOL=sign(float(pool[1])), POLO=sign(float(pool[2])), POHI=sign(float(pool[3])),
+                BUSY=re.search(r"made (\d+%)", tr)[1], BUYS=f'{int(re.search(r"purchases: (\d+) used", tr)[1]):,}', SELLS=f'{int(re.search(r"sales: (\d+) used", tr)[1]):,}', **{k: f"{float(ratio[i]):.0%}" for i, k in ((1, "RATIO"), (2, "RLO"), (3, "RHI"))}, SLOPE=sign(float(slope[1])), SLO=sign(float(slope[2])), SHI=sign(float(slope[3])), PLO=sign(gaps[0]["l"]), PHI=sign(gaps[0]["h"]), TODAY=f"{date.today():%B} {date.today().day}, {date.today().year}",
                 FIRST=f'{first["n"]} ({first["p"][0]}-{first["s"]})')
     page = TEMPLATE
     for k, v in fill.items():
         page = page.replace(f"__{k}__", str(v))
-    data = json.dumps(dict(people=out, gaps=gaps, regs=regs, house=house, inc=inc, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(dict(people=out, gaps=gaps, regs=regs, house=house, trades=trades, inc=inc, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     open(output, "w").write(page.replace("__DATA__", data))
     print(len(page) + len(data), "characters;", fill)
 

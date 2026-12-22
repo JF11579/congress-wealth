@@ -51,6 +51,9 @@ def senate(path):
         if len(c) < 8: continue
         rows.append(dict(owner=c[2], asset=c[4], side={"Pu": "P", "Sa": "S"}.get(c[6][:2], "E"), day=c[1], told="", amount=c[7], note=c[8] if len(c) > 8 else "",
                          kind={"Stock": "ST"}.get(c[5], c[5]), ticker="" if c[3] == "--" else c[3].split()[0].upper()))
+        if not rows[-1]["ticker"] and rows[-1]["kind"] == "ST":  # early reports have the symbol in the name: "GS-The Goldman...", "WMT", "Corning Inc (GLW)"
+            m = re.match(r"([A-Z]{1,5}(?:\.[AB])?)(?: ?- ?\S.*)?$", c[4]) or re.search(r"\(([A-Z]{1,5}(?:\.[AB])?)\)", c[4])
+            if m: rows[-1]["ticker"] = m[1]
     return rows
 
 

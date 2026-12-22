@@ -2,6 +2,20 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Stock trades: result
+
+- **No sign that members as a group trade on an edge.** Main measure: purchases beat sales by +1.1 points over 12 months (-1.7 to +3.9; 56 people with 10 or more of each; middle person -0.1). It doesn't meet the bar set in advance: the range includes zero and the 1-, 3- and 6-month checks lean slightly the other way (-0.2, -0.1, -0.2).
+- Against the market: purchases +1.7 (-0.8 to +4.5), sales +0.6 (-1.7 to +3.1). The middle trade trailed the S&P 500 by about 3 points on both sides, as most single shares do.
+- **One check stands out but isn't a finding:** all trades pooled gives +2.2 (+0.2 to +4.4). Five people made 37% of the trades. The other checks (dollar-weighted, no minimum, without the busiest five, from the filing date) all include zero.
+- **Timing:** purchases did 4.2 points *worse* than the same shares on other days within a year either side (-9.0 to -0.2), sales -1.8 (-4.0 to +0.4). No sign of good timing.
+- **Own committee's industries:** 673 such purchases by 33 people; 24 people with 3 or more of each kind: -2.6 against their other purchases (-11.0 to +7.4). Too wide to say more than "no sign".
+- **Coverage:** 3,955 trade reports (688 on paper, not read), 41,768 transactions, 28,938 usable share trades by 133 people. Of those at least 12 months old, 21% of purchases and 22% of sales have no price, mostly companies since bought or closed and foreign shares.
+- **Checked:** the number of transactions matches in 150 random House reports; 14 random House trades match their report; the main number was recomputed separately (+1.12). NFE and CHRD were dropped because their price histories are broken. The "extreme results pulled in" check was added after the rules (+1.5, -0.8 to +4.0).
+- **Limits:** a group average can hide individual cases; no one is named on the page. Only the trade date and a dollar range are reported.
+- Scripts: `scripts/collect_trades.py`, `extract_trades.py`, `fetch_prices.py`, `compare_trades.py`. Results and the cleaned trades are in Drive `processed`. The list of all trade reports, with links, is in `raw` (`trade_reports_2026-12-22.csv`); the reports themselves (about 200 MB) aren't in Drive, but `collect_trades.py` downloads them again. Share prices aren't stored, because they are for personal use; `fetch_prices.py` downloads them again.
+- **Environment:** the owner approved a new cloud environment, `congress-wealth`, which allows the House, Senate, Census, FRED and Hugging Face sites. Start later sessions for this project in it. OpenSecrets isn't in it (it blocks automated access and isn't needed).
+- **Next (idea):** a plain-language write-up of the whole project. All planned questions are done.
+
 ## 2026-12-22: Rules for judging stock trades (set before looking at any share price)
 
 - **Trades used:** purchases and sales of company shares in the members' trade reports (House and Senate), including a spouse's or dependent child's. Left out: funds, options, bonds, exchanges, automatic dividend reinvestment, paper reports (can't be read), and anything without a stock symbol. The same person buying or selling the same company on the same day counts once.
