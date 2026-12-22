@@ -2,6 +2,34 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Stock holdings done
+
+**Done:** matched the shares in 323 last reports (213 of them for 2025; the rest 2015-2024, mostly people who left) to companies
+and industries by the rules below (`scripts/stock_sectors.py`, `scripts/stock_holdings.py`).
+
+**Results**
+- 135 of 323 (42%) own shares in a listed company; 283 own a fund; 32 neither. Half of the owners hold 5 companies or fewer.
+- Most widely held: Apple 42 members, Microsoft 39, Alphabet 33, Amazon 32, Procter & Gamble 26, JPMorgan Chase 26, Johnson &
+  Johnson 25, Nvidia 24, Visa 22, ExxonMobil 21.
+- Industries by members owning any: financials 82, technology 71, health care 67, industrials 62; defense 48. By value,
+  technology is 35%, but the 10 largest owners hold 58% of all the value.
+- **Members don't clearly own more of what their committees oversee** (share owning any, on against not on):
+  House Financial Services 40% / 22%; Senate Banking 31% / 27%; Energy and Commerce 24% / 28%; Armed Services 8% / 16%;
+  Ways and Means 19% / 20%; Senate Finance 22% / 29%.
+- Financial Services is the nearest to a finding: luck 0.02 alone, 0.14 allowing for six tries; adjusted for wealth and party
+  +10 points (-5 to +25). A hint at most.
+- 42 cases of a member owning shares in an industry their committee oversees are listed by name in Drive. Legal and
+  disclosed; many are small.
+
+**Limits:** funds and blind trusts hide what is inside; spouse and children included; year-end only, so no trades; exchange
+lists are from 2026, with older and renamed companies matched by hand. The adjusted and "part of shares" checks were planned,
+except the one adjusted for owning any shares, which was added.
+
+**In Drive:** `processed/full350_stock_holdings.txt`, `full350_company_shares.csv`, `full350_committee_share_matches.csv`;
+`raw/company_lists_2026-12-22.zip`, `raw/committee_lists_2026-12-22.zip`.
+
+**Next:** regions; a chart page for the full study. Possible: trades (separate reports, not collected).
+
 ## 2026-12-22: Stock holdings started; rules fixed in advance
 
 Written before any count by company, industry or committee.
