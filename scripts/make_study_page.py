@@ -68,7 +68,7 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <details><summary>Table of all __N__ people</summary><div class="scroll" id="all" style="max-height:480px;overflow-y:auto"></div></details>
 
 <h2>They don't clearly outgain households that were as rich</h2>
-<p>The stock market is a tough test, so this compares members with ordinary US households in the same wealth group, leaving out homes. Right of zero means members gained more, in points a year. The dot is the typical member and the line is the likely range.</p>
+<p>The stock market is a tough test, so this compares members with ordinary US households in the same wealth group, leaving out homes. Right of zero means members gained more, in points a year. The dot is the typical member and the line is the likely range. Each member is counted once, in the highest group they reach.</p>
 <div id="house"></div>
 <p class="sm" style="margin-top:14px">Added together, members ended with __RATIO__ of what they would have if they had grown like those households (likely range __RLO__ to __RHI__). The Fed figures are group averages, and people who start unusually rich tend to slip back while those who start lower tend to rise, so don't read much into the differences between groups.</p>
 
@@ -214,7 +214,7 @@ def main(folder, cohort_csv, output):
     assert len(regs) == 4 and [q["n"] for q in inc] == ["$0-57", "$57-62", "$62-70", "$70-90"]
     for q, n in zip(inc, names):
         q["n"] = n
-    label2 = {"(a) everyone": "All members", "next 40%": "Started in the next 40%", "next 9%": "Started in the next 9%", "top 1%": "Started in the richest 1%"}
+    label2 = {"(a) everyone": "All members", "next 40%": "Started in the top half", "next 9%": "Started in the top 10%", "top 1%": "Started in the top 1%"}
     house = [dict(n=label2[m[1]], d=f"{m[2]} people", m=float(m[3]), l=float(m[4]), h=float(m[5])) for m in
              re.finditer(r"\n  (\(a\) everyone|next 40%|next 9%|top 1%): (\d+) people, typical ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", text["household_comparison"])]
     assert len(house) == 4
