@@ -49,14 +49,19 @@ def house(people, idx):
     return got
 
 
+def agree(jar):
+    """Accept the Senate site's terms (see above); returns the token its search needs."""
+    tok = lambda h: re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', h).group(1)
+    h = curl(EFD + "/search/home/", jar=jar).decode()
+    return tok(curl("-e", EFD + "/search/home/", "--data-urlencode", "csrfmiddlewaretoken=" + tok(h),
+                    "--data-urlencode", "prohibition_agreement=1", EFD + "/search/home/", jar=jar).decode())
+
+
 def senate(people, jar):
     got = defaultdict(list)
     people = [p for p in people if p["senate_start"]]
     if not people: return got
-    tok = lambda h: re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', h).group(1)
-    h = curl(EFD + "/search/home/", jar=jar).decode()
-    t = tok(curl("-e", EFD + "/search/home/", "--data-urlencode", "csrfmiddlewaretoken=" + tok(h),
-                 "--data-urlencode", "prohibition_agreement=1", EFD + "/search/home/", jar=jar).decode())
+    t = agree(jar)
     for p in people:
         time.sleep(3)  # the Senate site refuses faster requests
         q = dict(start="0", length="100", draw="1", report_types="[7]", filer_types="[]", submitted_start_date="01/01/2012 00:00:00",
@@ -126,6 +131,7 @@ def main(cohort, idx, out, which="trial"):
             r["status"] = "download failed"; print("FAILED", url, e.stderr.decode()[:100])
         time.sleep(1 if r["chamber"] == "House" else 3)
     todo = [r for r in rows if r.get("file")]
+    if any(r["chamber"] == "Senate" and not (out / r["file"]).exists() for r in todo): agree(jar)
     with ThreadPoolExecutor(3) as ex: list(ex.map(get, [r for r in todo if r["chamber"] == "House"]))
     for r in todo:
         if r["chamber"] == "Senate": get(r)

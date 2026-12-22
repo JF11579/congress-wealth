@@ -2,6 +2,21 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Full 350 started; analysis rules fixed in advance
+
+Owner agreed to collect the other 300, and to merge into `main`. These rules were written before any party or committee
+result was calculated from the 350, so that they can't be picked to suit an answer.
+
+- **Main measure:** yearly growth in the midpoint net worth minus the S&P 500's over the same years (log growth).
+  Only people who start with at least $100,000; an end value below $100,000 counts as $100,000. Starting wealth is known
+  before the outcome, so this cut doesn't favor either result, and it avoids zero, negative and tiny starting values.
+- **Second measure, everyone included:** dollars gained beyond the market, compared by rank.
+- **Adjust for:** starting wealth (log), first year, chamber. Report medians as well as averages, with ranges of uncertainty.
+- **Party:** Republicans against Democrats; the 3 independents are left out of that comparison.
+- **Committees:** House Ways and Means, Financial Services, Energy and Commerce, Appropriations, Armed Services; Senate Finance,
+  Banking. "On" = a member for at least 2 years between the two reports. No others are tested as findings.
+- **Order of work:** party, committees, stock holdings (including the match with committees), regions.
+
 ## 2026-12-22: Idea to come back to (owner asked to be reminded)
 
 - **Which companies, or categories of stocks, do members of Congress invest in?** Not started.
