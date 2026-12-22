@@ -2,6 +2,15 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Chart page for the full study
+
+- New private page: "Congress wealth study", https://claude.ai/artifact/YGUfx5YiF3wKEknz6bbtvL (only the owner can open it). It shows growth against the market by party, committee gaps, company shares and industries, shares against committee oversight, a lookup of any one member, a table of all 315 people and the limits.
+- **Kept separate from the 20-member pilot page** (https://claude.ai/artifact/WBjWhbYUNMtBYzF2Xs8c63), because the pilot has year-by-year charts and income that the full study lacks. A few figures differ slightly between them: the full study uses stricter rules on what counts.
+- Built with `scripts/make_study_page.py`, which reads the result files so the figures can't drift from them. Images made with `scripts/export_study_plots.js`; they are in Drive `plots` as `full_study_1` to `full_study_4`.
+- Valadao shows no figure in the lookup, since the start value is unreliable. Growth is only shown for people who started with at least $100,000.
+- The page doesn't list the 42 individual committee and share matches by name; those stay in Drive.
+- **Next:** compare regions, or richer and poorer states (single states have too few people). Set the grouping before looking at results. Optional later: trades, which are filed separately and not collected.
+
 ## 2026-12-22: Stock holdings done
 
 **Done:** matched the shares in 323 last reports (213 of them for 2025; the rest 2015-2024, mostly people who left) to companies
