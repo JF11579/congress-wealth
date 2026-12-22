@@ -2,6 +2,16 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Rules for comparing regions and state income (set before seeing any result)
+
+- **Who and what:** same people and measures as the party comparison (yearly growth minus the market, start of at least $100,000; second measure is dollars beyond the market, everyone). A person's state is the one in the cohort list. Independents are included.
+- **Regions:** the Census Bureau's four (Northeast, Midwest, South, West). No other grouping will be tried.
+- **Main region test:** one overall test of whether the four regions differ at all (10,000 shuffles of ranks). Then each region against the rest, allowing for four tries (Holm). A single region counts as a finding only if it passes that.
+- **Richer and poorer states:** median household income by state, Census Bureau American Community Survey 2019 (the last normal year near the middle of the study). Main test: change in growth per $10,000 of state income. Also shown: people from states above and below the middle state.
+- **Adjusted for:** starting wealth, start year, chamber and party, because the question is about states apart from party. People from the same state may be alike, so ranges allow for that (clustered by state).
+- **Checks:** without party, extremes pulled in, start of at least $500,000, and leaving out each of the four biggest states in turn.
+- **No ranking of single states:** only 11 have 10 or more people.
+
 ## 2026-12-22: Chart page for the full study
 
 - New private page: "Congress wealth study", https://claude.ai/artifact/YGUfx5YiF3wKEknz6bbtvL (only the owner can open it). It shows growth against the market by party, committee gaps, company shares and industries, shares against committee oversight, a lookup of any one member, a table of all 315 people and the limits.
