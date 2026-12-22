@@ -2,6 +2,43 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: 50-member trial done
+
+**Done**
+- `select_cohort.py` lists the 350 people and draws the 50 at random (26 R, 24 D). `collect_cohort.py` downloads each one's
+  first and last readable report. `build_cohort.py` totals both ends and compares with the market.
+- 45 of the 50 have readable reports at both ends. Barr, Brat, Cartwright, Castro (TX) and Swalwell filed on paper at one or both.
+- Across all 350, 315 (90%) have both ends listed as readable: 178 R, 134 D, 3 I. Not yet downloaded, so a few may fail.
+
+**Error rate**
+- Reading: 80 lines on 12 random House pages compared by eye with the page image, no mistakes. No Senate pages in that check.
+- Deciding what counts (homes, mortgages, paid-off loans, double listing) is the weak point. Members whose net worth was
+  off by more than 25% at either end (or $25,000 if tiny): 10 of 45 with the pilot's rules, 6 of 45 with improved rules, before
+  hand decisions. The improved rules were written after seeing these same filings, so expect worse on new ones.
+- All debts and all large or property lines were read. 20 lines were decided by hand; 19 of them were among the 163 lines that
+  the script marks as unclear. So: improved rules plus reading the marked lines.
+
+**Decisions**
+- A property and its loan are both in or both out, the same way at both ends. Homes are out. Reasons are in `REVIEWED`
+  in `build_cohort.py`. Judgment call: Brownley's Santa Monica home became a rental; left out at both ends.
+- If a holding has no stated value (Pocan's business, first report), no "up" or "ahead" claim is made.
+- McSally's 2018 and 2019 Senate reports are listed but no longer open, so the 2017 House report is used. Heitkamp's are not
+  listed at all. Probably the Senate removes reports some years after a senator leaves (not confirmed).
+- Some people file under other names (Ossoff as Thomas, Hinson as Arenholz): see `FILED_AS` and `HOUSE_LAST`.
+
+**Results (not findings about parties: too few people)**
+- 40 of 45 can't be told apart from the market, 4 are clearly behind (Arrington, Brownley, Burchett, Evans), 1 unknown (Pocan).
+- Growth rates can't be worked out when net worth is zero or below at either end (5 of 45), and are wild for very small
+  fortunes. Settle how to handle these before looking at party results.
+- The spread seen here suggests 350 people can show a party gap of about 3-4 points a year, as planned.
+- 2013-2016 House reports have no asset codes, so asset categories (not totals) are unreliable for those years.
+
+**Data in Drive:** `raw/trial50_filings_part1of2.zip` and `part2of2`; `processed/cohort_350_members.csv`,
+`trial50_net_worth_v2.csv`, `trial50_lines_classified.csv`, `trial50_lines_extracted.csv`.
+
+**Next:** if the owner agrees, collect the other 300 (`collect_cohort.py ... all`), read the marked lines by hand, then
+hand-check a fresh random sample to get an honest error rate. Then party, committees, regions.
+
 ## 2026-12-21: Stopping point
 
 - The user OK'd the larger-comparison plan below. The 50-member trial has not been started.
