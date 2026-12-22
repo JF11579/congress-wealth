@@ -19,7 +19,7 @@ CATS = ["Stocks, bonds and funds", "Retirement accounts", "Real estate", "Privat
 
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Congress wealth study</title>
-<meta name="claude:search" content="Charts for a study of 315 people who entered the US Congress from 2013 to 2022: how their net worth grew compared with the stock market, by party and by committee, which companies they own shares in, and a lookup of any one person. Teal header, dot chart, range bars and tables, built from official financial disclosures.">
+<meta name="claude:search" content="Charts for a study of 315 people who entered the US Congress from 2013 to 2022: how their net worth grew compared with the stock market, by party, committee, region and state income, which companies they own shares in, and a lookup of any one person. Teal header, dot chart, range bars and tables, built from official financial disclosures.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
 <style>
@@ -72,6 +72,13 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <div id="gaps"></div>
 <p class="sm" style="margin-top:14px">Committees were chosen before any result was seen. Real gaps smaller than about 5 or 6 points a year could be missed, and the two Senate committees have too few people to judge.</p>
 
+<h2>Members from richer states did better; regions didn't clearly differ</h2>
+<p>Typical yearly growth compared with the stock market, by the median household income of the member's state. Zero would match the market. Every group trailed it, but the poorer the state, the further behind.</p>
+<div id="inc"></div>
+<p class="sm" style="margin-top:14px">After adjusting for starting wealth, start year, chamber and party, each extra $10,000 of state income goes with about __SLOPE__ points a year (likely range __SLO__ to __SHI__). It holds when any one state is left out. The four groups were drawn after seeing the link, to show its shape. This doesn't show why: it could be true of anyone living in those states, not just members of Congress.</p>
+<h3>Regions, each against the rest of the country</h3>
+<div id="regs"></div>
+
 <h2>Apple and Microsoft are the most widely held shares</h2>
 <p>Number of members, out of __M__ with a readable last report, who own shares directly, including through a spouse or dependent child. Funds aren't counted: __FUNDS__ members own at least one.</p>
 <div class="two"><div><h3>Most widely held companies</h3><div id="firms"></div></div><div><h3>Industries</h3><div id="inds"></div></div></div>
@@ -96,7 +103,7 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <li><strong>A small party or committee effect could still exist.</strong> The party gap is most likely between __PLO__ and __PHI__ points a year.</li>
 <li><strong>Holdings are at year's end,</strong> so well-timed trades wouldn't show.</li>
 </ul></div></main>
-<footer><div class="in sm">Sources: financial disclosures from the Clerk of the House and the US Senate; committee lists from the unitedstates/congress-legislators project; Robert Shiller's S&amp;P 500 series. Built __TODAY__.</div></footer>
+<footer><div class="in sm">Sources: financial disclosures from the Clerk of the House and the US Senate; committee lists from the unitedstates/congress-legislators project; Robert Shiller's S&amp;P 500 series; Census Bureau household income by state, 2019. Built __TODAY__.</div></footer>
 <div id="tip" hidden></div>
 <script>
 {const D=__DATA__,$=i=>document.getElementById(i),P=D.people,tip=$('tip');
@@ -123,8 +130,11 @@ const near=e=>{const r=sv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY
  if(!b)return hide();const p=b.p;show(`<strong>${E(full(p))}</strong><br>${S(p.g)} points a year against the market<br>${M(p.a[1])} in ${p.y[0]}, ${M(p.z[1])} in ${p.y[1]}`,e.clientX,e.clientY)};
 sv.addEventListener('pointermove',near);sv.addEventListener('pointerdown',near);sv.addEventListener('pointerleave',hide);addEventListener('scroll',hide,{passive:true});
 // ranges
-{const lo=-10,hi=10,x=v=>(v-lo)/(hi-lo)*100,T=[-10,-5,0,5,10],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
-$('gaps').innerHTML=`<div class="r ax" style="border:0"><span></span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v>0?'+':v<0?'−':''}${Math.abs(v)}</span>`).join('')}</div><span class="v">Gap</span></div>`+D.gaps.map(q=>`<div class="r"><div>${E(q.n)}<small>${E(q.d)}</small></div><div class="t">${g}<u style="left:${x(q.l)}%;width:${x(q.h)-x(q.l)}%"></u><i style="left:${x(q.m)}%"></i></div><div class="v">${S(q.m)}<small>${S(q.l)} to ${S(q.h)}</small></div></div>`).join('')}
+const range=(id,a)=>{const lo=-10,hi=10,x=v=>(v-lo)/(hi-lo)*100,T=[-10,-5,0,5,10],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
+$(id).innerHTML=`<div class="r ax" style="border:0"><span></span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v>0?'+':v<0?'−':''}${Math.abs(v)}</span>`).join('')}</div><span class="v">Gap</span></div>`+a.map(q=>`<div class="r"><div>${E(q.n)}<small>${E(q.d)}</small></div><div class="t">${g}<u style="left:${x(q.l)}%;width:${x(q.h)-x(q.l)}%"></u><i style="left:${x(q.m)}%"></i></div><div class="v">${S(q.m)}<small>${S(q.l)} to ${S(q.h)}</small></div></div>`).join('')};
+range('gaps',D.gaps);range('regs',D.regs);
+{const x=v=>(v+12)/12*100,T=[-12,-9,-6,-3,0],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
+$('inc').innerHTML=`<div class="r ax" style="border:0"><span>State income</span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v?'−'+-v:0}</span>`).join('')}</div><span class="v">Typical</span></div>`+D.inc.map(q=>`<div class="r"><div>${E(q.n)}<small>${q.k} people</small></div><div class="t">${g}<em style="left:${x(q.m)}%;width:${100-x(q.m)}%;height:12px;top:5px;border-radius:4px 0 0 4px;background:var(--blue)"></em></div><div class="v">${S(q.m)}</div></div>`).join('')}
 const bars=(a,id)=>{const m=Math.max(...a.map(q=>q[1]));$(id).innerHTML=a.map(q=>`<div class="b"><span>${E(q[0])}</span><i style="width:${q[1]/m*100}%"></i><span>${q[1]}</span></div>`).join('')};
 bars(D.firms,'firms');bars(D.inds,'inds');
 {const x=v=>v*2,T=[0,10,20,30,40,50],g=T.map(v=>`<s style="left:${x(v)}%"></s>`).join('');
@@ -151,7 +161,7 @@ $('who').addEventListener('input',card);$('who').value='__FIRST__';card();$('who
 
 def main(folder, cohort_csv, output):
     people = {r["bioguide"]: r for r in csv.DictReader(open(cohort_csv))}
-    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings")}
+    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings", "region_comparison", "state_income_checks")}
     mix, debts = defaultdict(lambda: [0] * len(CATS)), Counter()
     for r in csv.DictReader(open(f"{folder}/cohort_lines.csv")):
         if r["end"] == "last" and r["counted"] == "True":
@@ -191,17 +201,26 @@ def main(folder, cohort_csv, output):
     inds = [[m[2].replace("(Defense)", "Defense companies").capitalize(), int(m[1])] for m in
             re.finditer(r"\n +(\d+) \(\d+%\) ([^|\n]+?)(?= \||\n)", st.split("INDUSTRIES")[1].split("COMMITTEES")[0])]
     assert len(gaps) == 8 and len(own) == 6 and len(firms) == 15 and len(inds) == 12, (len(gaps), len(own), len(firms), len(inds))
+    regs = [dict(n=m[1], d=f"{m[2]} people", m=float(m[3]), l=float(m[4]), h=float(m[5])) for m in
+            re.finditer(r"\n(\w+): (\d+) people, \d+ states.*?adjusted gap:" + triple, text["region_comparison"], re.S)]
+    inc = [dict(n=m[1], k=int(m[2]), m=float(m[3])) for m in
+           re.finditer(r"state income (\S+) thousand: (\d+) people, median ([+-][\d.]+)", text["state_income_checks"])]
+    names = ["Under $57,000", "$57,000 to $62,000", "$62,000 to $70,000", "$70,000 and over"]
+    assert len(regs) == 4 and [q["n"] for q in inc] == ["$0-57", "$57-62", "$62-70", "$70-90"]
+    for q, n in zip(inc, names):
+        q["n"] = n
+    slope = re.search(r"per \$10,000 of state income:" + triple, text["region_comparison"])
     first = next(p for p in out if p["n"].startswith("Suozzi")) if any(p["n"].startswith("Suozzi") for p in out) else out[0]
     sign = lambda v: f"{v:+.1f}".replace("-", "−")
     cases = sum(1 for _ in csv.DictReader(open(f"{folder}/full350_committee_share_matches.csv")))
     fill = dict(N=len(out), MED=sign(med(g)), REAL=sign(real) + "%", AHEAD=f"{sum(v > 0 for v in g) / len(g):.0%}", G=sum(p["g"] is not None and p["p"] != "Independent" for p in out),
                 SHARES=re.search(r"listed company: \d+ \((\d+%)\)", st)[1], M=re.search(r"^(\d+) members", st)[1], FUNDS=re.search(r"own a fund: (\d+)", st)[1],
-                CASES=cases, PLO=sign(gaps[0]["l"]), PHI=sign(gaps[0]["h"]), TODAY=f"{date.today():%B} {date.today().day}, {date.today().year}",
+                CASES=cases, SLOPE=sign(float(slope[1])), SLO=sign(float(slope[2])), SHI=sign(float(slope[3])), PLO=sign(gaps[0]["l"]), PHI=sign(gaps[0]["h"]), TODAY=f"{date.today():%B} {date.today().day}, {date.today().year}",
                 FIRST=f'{first["n"]} ({first["p"][0]}-{first["s"]})')
     page = TEMPLATE
     for k, v in fill.items():
         page = page.replace(f"__{k}__", str(v))
-    data = json.dumps(dict(people=out, gaps=gaps, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(dict(people=out, gaps=gaps, regs=regs, inc=inc, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     open(output, "w").write(page.replace("__DATA__", data))
     print(len(page) + len(data), "characters;", fill)
 

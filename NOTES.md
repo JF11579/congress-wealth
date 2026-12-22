@@ -2,6 +2,16 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Regions and state income: result
+
+- **Regions: no clear difference** (overall chance 0.91; every region's adjusted range includes zero; Holm all 1.00).
+- **State income: a link, the first positive result in the project.** Planned main test: +3.5 points a year per $10,000 of state median household income (+1.7 to +5.2), adjusted for starting wealth, start year, chamber and party. Richer against poorer half of states: +3.8 (+0.7 to +6.9); unadjusted medians -6.1 and -8.5 (gap +2.4, -0.1 to +5.0). Rank chance 0.009, second measure 0.003. All planned checks agree (+2.1 to +3.7).
+- **Extra tests, chosen after seeing it** (`scripts/check_state_income.py`): swapping whole states' incomes at random gave a slope this big in none of 5,000 tries; weakest after leaving out any one state +2.9 (New Jersey); adjusting for region +3.9, for kinds of starting assets +3.3; values drawn within reported ranges +3.3 (+0.9 to +5.8).
+- **How to read it:** everyone still trails the market (medians -10.6, -8.3, -7.1, -5.3 from the poorest to the richest group of states). It doesn't show that Congress is the cause. Ordinary households in richer states may also gain more: higher pay, more saving, spouse's job. Saving isn't in the reports. About a dozen main questions were tested in the whole project, so one weak link by luck would be expected; this one is stronger than that.
+- **Source:** Census Bureau ACS 2019 1-year ranking table R1901, from www2.census.gov (host allowed by the owner today, with api.census.gov, apps.bea.gov and fred.stlouisfed.org). The Census API needs a key, so the file was used instead. In Drive `raw`.
+- **Chart page updated** with both results; results also in Drive `processed`.
+- **Next (ideas):** compare with ordinary households in the same states over the same years, to see whether members differ from their neighbours; or collect trades. The original plan is complete.
+
 ## 2026-12-22: Rules for comparing regions and state income (set before seeing any result)
 
 - **Who and what:** same people and measures as the party comparison (yearly growth minus the market, start of at least $100,000; second measure is dollars beyond the market, everyone). A person's state is the one in the cohort list. Independents are included.
