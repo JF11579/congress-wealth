@@ -2,6 +2,13 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Idea to come back to (owner asked to be reminded)
+
+- **Which companies, or categories of stocks, do members of Congress invest in?** Not started.
+- Starting point: `trial50_lines_extracted.csv` in Drive already lists each holding by name, with its value range, for the
+  50-member trial. Still needed: matching names to companies, and companies to industries. Funds would need their own category.
+- Possible later link: do holdings match the member's committees?
+
 ## 2026-12-22: 50-member trial done
 
 **Done**
