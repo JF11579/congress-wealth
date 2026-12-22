@@ -2,6 +2,14 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Ordinary households: result
+
+- **Members don't clearly gain more than households that started about as rich.** (a) Typical member -1.0 points a year against their wealth group (-2.5 to +0.3), 45% ahead. (b) All members added together ended with 0.88 of what household-like growth would give (0.79 to 0.98), which leans on the richest. The two measures don't both clear the bar, so "clearly behind" isn't a finding either.
+- By starting group (typical): next 40% +0.9 (-0.9 to +2.8); next 9% -2.8 (-4.6 to +0.5); richest 1% -3.3 (-5.8 to -1.0). This pattern is what slipping back toward the average would produce, so don't read it as an effect of Congress. Checks ran from -0.6 to -1.9.
+- **State income link: not explained by households' growth in the same states.** Household medians rose +1.5 points per $10,000 of state income, but not clearly (-1.0 to +4.1). Including them left the members' link at +3.6 (+1.8 to +5.4), and it is +3.5 measured against wealth groups. Weak evidence: the Census state medians are noisy and describe the typical household, much poorer than a typical member. The cause is still unknown.
+- Scripts: `scripts/compare_households.py`. Results in Drive `processed`; the Fed series and Census state tables in `raw` (`household_wealth_sources_2026-12-22.zip`). Section and chart added to the study page.
+- **Next (ideas):** trades, which are filed separately and would test well-timed buying and selling; or a plain-language write-up of the whole project.
+
 ## 2026-12-22: Rules for comparing members with ordinary households (set before seeing any result)
 
 - **Two sources.** (1) Federal Reserve Distributional Financial Accounts, by quarter, from FRED: total wealth of the top 1%, next 9% and next 40% of households. (2) Census Bureau (SIPP) state tables: median household net worth without home equity, 2018 to 2024.
