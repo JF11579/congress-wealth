@@ -2,6 +2,27 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Stock holdings started; rules fixed in advance
+
+Written before any count by company, industry or committee.
+
+- **Who and when:** everyone in the 350 with a readable last report; holdings on December 31 of that report's year, by the
+  member, spouse or dependent children. Lines worth nothing, or $1,000 or less, don't count.
+- **Company shares** = shares and share options of a listed company, matched by ticker or name. Funds, bonds and private businesses
+  are counted separately; what is inside a fund isn't looked into. Share classes and renamed companies count as one company.
+- **Industries:** the S&P 500 list's sectors (GICS). For other companies, the exchange lists' industry, translated to the
+  same sectors.
+- **"Most widely held"** = number of members owning it, not dollars.
+- **Committees and the industries they oversee:**
+  Financial Services and Senate Banking: financials. Energy and Commerce: energy, utilities, health care, communication
+  services. Armed Services: aerospace and defense, plus Leidos, SAIC, CACI, Booz Allen, Parsons, KBR and Palantir. Ways and Means
+  and Senate Finance: health care (Medicare). Appropriations covers everything, so it isn't tested.
+- **"On" a committee** = member on December 31 of the last report's year. Compared with others in the same chamber.
+- **Main measure:** share of members who own any company in the industry, adjusted for total assets (log) and party.
+- **Second measure, stock owners only:** the industry's part of their company shares by value (midpoints).
+- Six committees tested; allow for six tries (Holm).
+- Owning such shares is legal and has to be disclosed. A match shows a possible conflict of interest, not wrongdoing.
+
 ## 2026-12-22: Committee comparison done; no committee stands out
 
 **Done:** worked out who sat on the seven committees fixed in advance, from all 214 dated versions of
