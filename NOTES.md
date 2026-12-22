@@ -2,6 +2,16 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Rules for comparing members with ordinary households (set before seeing any result)
+
+- **Two sources.** (1) Federal Reserve Distributional Financial Accounts, by quarter, from FRED: total wealth of the top 1%, next 9% and next 40% of households. (2) Census Bureau (SIPP) state tables: median household net worth without home equity, 2018 to 2024.
+- **Question 1: do members gain more than households that started about as rich?** Each member is matched to the wealth group their starting estimate falls in, using the Fed's cutoffs (nearest survey year at or before the start). Anyone from $100,000 up to the 50% line goes in the "next 40%" group.
+- **Household wealth is made to look like a disclosure:** net worth, minus real estate, plus home mortgages, minus consumer durables, minus defined-benefit pensions, divided by the number of households, fourth quarter of each report year.
+- **Two measures, and both must agree before calling it a finding:** (a) the typical member's yearly growth minus the group's; (b) all members of a group added together (total end over total start) against the group. Reason: the Fed figures are group averages, which big winners pull up, so a typical person tends to trail them; (b) compares like with like but leans on the richest members.
+- **Checks:** everyone matched one group higher (homes are missing from reports, so starts are understated); household net worth left whole; start of at least $500,000; reports at least 4 years apart; extremes pulled in.
+- **Question 2: is the state-income link just what happens to households there?** Growth of each state's median from the 2018-2019 average to the 2023-2024 average. (a) Does it rise with state income? (b) Does the members' link (+3.5 points per $10,000) shrink by half or more once their state's household growth is included? States without a published figure are left out. The state medians are noisy, so a "no" here would be weak evidence.
+- **Known limits:** the Fed groups aren't the same households over time, and nobody's saving is removed on either side.
+
 ## 2026-12-22: Regions and state income: result
 
 - **Regions: no clear difference** (overall chance 0.91; every region's adjusted range includes zero; Holm all 1.00).
