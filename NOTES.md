@@ -2,6 +2,39 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Committee comparison done; no committee stands out
+
+**Done:** worked out who sat on the seven committees fixed in advance, from all 214 dated versions of
+`committee-membership-current.yaml` (unitedstates/congress-legislators, 2012-2026), and compared their net worth growth
+(`scripts/compare_committees.py`).
+
+**Result: no sign that any of the seven goes with faster growth.** Adjusted gap, on minus not on, points a year (95% range):
+
+| Committee | People on it | Gap |
+|---|---|---|
+| House Ways and Means | 29 | -2.6 (-8.0 to +2.9) |
+| House Financial Services | 38 | +0.9 (-4.7 to +6.5) |
+| House Energy and Commerce | 33 | -0.5 (-5.0 to +4.0) |
+| House Appropriations | 26 | +0.7 (-5.1 to +6.5) |
+| House Armed Services | 44 | +1.1 (-3.5 to +5.6) |
+| Senate Finance | 6 | -3.5 (-9.4 to +2.5): too few to judge |
+| Senate Banking | 13 | -2.3 (-8.0 to +3.5): too few to judge |
+
+- Allowing for seven tries, every committee's chance value is 1.00. The planned checks don't change it.
+- Second measure (dollars beyond the market): Energy and Commerce members did a little worse (rank chance 0.03). With 14
+  tests one such result is expected by luck about a third of the time, and it isn't adjusted for wealth: not a finding.
+- Gaps under about 5-6 points a year could be missed.
+
+**Decisions made while coding, before seeing results**
+- "Two years" = 700 days, since a Congress starts on January 3 but reports are as of December 31.
+- Compared with others who had at least two years in the same chamber between their reports.
+- Lists dated before February 10 of odd years, and incomplete ones, are skipped (blank, partial or left over).
+
+**In Drive (`processed`):** `full350_committee_comparison.txt`, `full350_committee_years.csv`.
+
+**Next:** stock holdings (owner's idea), including whether members own shares in industries their committees oversee. Fix
+the rules for matching companies to industries and committees before looking at results. Then regions.
+
 ## 2026-12-22: Full 350 collected; party comparison done
 
 **Done**
