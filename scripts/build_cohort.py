@@ -7,7 +7,7 @@ Automatic rules, on top of build_summary.py (value ranges, retirement etc.):
 - homes and home loans are left out at both ends; a loan called only "mortgage" is taken as a home loan
 - car loans, guarantees, and debts paid off by the end of the report year are left out
 - holdings the filer says are already included elsewhere are left out
-REVIEWED holds judgment calls made by reading the filings. Same principle: a property and its loan
+REVIEWED (in reviewed_cohort.py) holds judgment calls made by reading the filings. Same principle: a property and its loan
 are either both in or both out, and in the same way at both ends.
 """
 import csv, re, sys
@@ -17,22 +17,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 from build_summary import category, count_debt, load, triple
 from compare_market import market
+from reviewed_cohort import REVIEWED, UNUSABLE
 
-REVIEWED = [  # (filing contains, kind, text in name or type, count it?, reason)
-    ("brownley_first", "debt", r"Mortgage - ", False, "two homes, neither listed as an asset"),
-    ("brownley_last", "asset", r"^Rental Property", False, "Santa Monica home of the first report, since let"),
-    ("brownley_last", "debt", r"rental in Santa Monica", False, "loan on that house"),
-    ("comer", "asset", r"^Frankfort (House|Home)", False, "second home, no rent"),
-    ("evans_last", "asset", r"cardeza", False, "own home, as in the pilot"),
-    ("fitzgerald", "debt", r"^mortgage$", True, "fits the ranch and farm listed as assets"),
-    ("graves_first", "debt", r"1967 Oleander", False, "house not listed as an asset"),
-    ("neguse_last", "asset", r"^Residential Real Estate", False, "own home, no rent"),
-    ("pocan", "debt", r"Washington DC condo", False, "condo not listed as an asset"),
-    ("pressley", "debt", r"primary residence and rental unit", True, "the two-family house is listed as an asset"),
-    ("pressley_last", "asset", r"^Residential Personal Property", False, "personal home; its loan is left out too"),
-    ("rice_first", "debt", r"5100 North Ocean", False, "house not listed as an asset"),
-]
-ENDED = r"paid off|satisfied|matured|under \$10,000|less than \$10\b"
+ENDED = r"paid off|(re)?paid in full|(completely|fully) (re)?paid|satisfied|matured|under \$10,000|less than \$10\b"
 HOME_ASSET = r"(primary|personal|principal)\W.*residence|^residence\b|for residence\b"
 UNCLEAR = r"mortgage|condo|residen|\bhouse\b|\bhome\b|property|ocean|street"
 
@@ -64,7 +51,7 @@ def main(reports, ext, shiller, out):
             if r["kind"] == "earned": continue
             a, why = auto(r, int(q["year"])); c, by = a, "rule"
             for k, kind, pat, yes, reason in REVIEWED:
-                if k in f and kind == r["kind"] and re.search(pat, f'{r["name"]}\n{r["type"]}', re.I | re.M): c, why, by = yes, reason, "reviewed"
+                if k in f and kind == r["kind"] and re.search(pat, f'{r["name"]}\n{r["type"]}\n{r["notes"]}\n{r["value_raw"]}', re.I | re.M): c, why, by = yes, reason, "reviewed"
             v = triple(r["value_raw"]) or (0, 0, 0)
             for use, t in ((c, tot[True]), (a, tot[False])):
                 if use:
@@ -82,7 +69,7 @@ def main(reports, ext, shiller, out):
         g, c = tr[f"{y1}-12"] / tr[f"{y0}-12"], cpi[f"{y1}-12"] / cpi[f"{y0}-12"]
         s, n = ta[True], tz[True]
         # a holding with no stated value could hide a higher start or a higher end
-        up = lambda x: "unknown" if x in ("ahead", "up") and ga or x in ("behind", "down") and gz else x
+        up = lambda x: "unknown" if b in UNUSABLE or x in ("ahead", "up") and ga or x in ("behind", "down") and gz else x
         table.append(dict(bioguide=b, member=a["member"], party=a["party"], state=a["state"], first_year=y0, last_year=y1,
             start_low=s[0], start_mid=s[1], start_high=s[2], end_low=n[0], end_mid=n[1], end_high=n[2],
             market_multiple=round(g, 3), inflation_multiple=round(c, 3), market_mid=round(s[1] * g),

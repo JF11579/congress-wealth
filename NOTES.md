@@ -2,6 +2,40 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Full 350 collected; party comparison done
+
+**Done**
+- 641 of 700 reports were readable; 315 of the 350 people have both a first and a last one (178 R, 134 D, 3 I).
+- All lines the script marked unclear (1,062 for the 270 new people) were read. 132 lines were decided by hand; reasons are in
+  `scripts/reviewed_cohort.py`.
+- Honest error rate: with yesterday's rules alone, before reading, 32 of the 270 new people (12%) were off by more than 25% at
+  either end. Those found are fixed; the rate after reading isn't known.
+- Reading check on new people: 32 random lines on 4 Senate pages and all lines visible on 8 random House pages; no mistakes.
+
+**Result: no sign that either party gains more**
+- Main measure, 276 people who started at $100,000+ (Valadao left out), of whom 274 are R or D: yearly growth minus the market,
+  medians R -8.2, D -6.6. Adjusted gap R-D: -0.4 points a year, 95% range -3.6 to +2.8. So a gap much above 3-4 points is
+  unlikely; smaller ones can't be ruled out.
+- Second measure (dollars beyond the market, 311 people): no clear gap either (rank test 0.13).
+- None of the eight checks changes that (`scripts/compare_party.py`; output is in Drive).
+- Everyone: the median person trailed the S&P 500 by 7.8 points a year, but grew 5.8% a year (log), 2.3% after inflation.
+  21% are ahead of the market at the midpoint; only Ellzey is clearly ahead having started above $100,000 (large bank CDs and
+  bank shares appear by 2025; the source isn't stated). Five others clearly ahead started near or below zero.
+
+**Decisions**
+- Valadao is left out: ~$21M of dairy loans are listed, and it's unclear if the dairies' listed values are after those loans.
+- Homes and second homes without rent are out, with their loans. Property sold before the year's end is out.
+- Account totals are left out where the contents are listed too.
+- Later than the pilot: a Tuberville beach house without rent is now out, so that total differs a little from the chart page.
+
+**Limits:** values are ranges; homes, most federal retirement savings and spouses' pay are missing; the 35 people without
+readable reports could differ.
+
+**In Drive:** `raw/full350_filings_part1-13.zip`; `processed/full350_net_worth.csv`, `full350_lines_classified.zip`,
+`full350_party_comparison.txt`.
+
+**Next:** committees (rules below), then stock holdings (owner's idea, remind them), then regions.
+
 ## 2026-12-22: Full 350 started; analysis rules fixed in advance
 
 Owner agreed to collect the other 300, and to merge into `main`. These rules were written before any party or committee

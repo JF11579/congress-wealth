@@ -138,8 +138,8 @@ def house(path):
         if r["kind"] == "asset":
             parts = [p.strip() for p in r.get("name", "").split("⇒")]
             r["account"], r["name"] = " > ".join(parts[:-1]), parts[-1]
-            m = re.search(r"\[([A-Z0-9]{2})\]", r["name"])
-            r["type"] = m.group(1) if m else ""
+            m = re.search(r"\[([A-Za-z0-9]{2})\]", r["name"])  # small capitals come out as [Ba]
+            r["type"] = m.group(1).upper() if m else ""
     return out
 
 
