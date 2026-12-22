@@ -2,6 +2,19 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Rules for judging stock trades (set before looking at any share price)
+
+- **Trades used:** purchases and sales of company shares in the members' trade reports (House and Senate), including a spouse's or dependent child's. Left out: funds, options, bonds, exchanges, automatic dividend reinvestment, paper reports (can't be read), and anything without a stock symbol. The same person buying or selling the same company on the same day counts once.
+- **Question 1: do the shares they buy go on to beat the shares they sell?** Each trade is followed for 12 months (252 trading days) from the close on the trade day, dividends included, minus the S&P 500 (SPY) over the same days. Trades with less than 12 months of prices are left out.
+- **Main measure:** for each person with at least 10 usable purchases and 10 usable sales, the average of purchases minus the average of sales; then the average across people, so that a few very busy traders don't decide it. Range by resampling people.
+- **Also shown:** purchases against the market and sales against the market, separately.
+- **Checks:** 1, 3 and 6 months; all trades pooled; weighted by the reported dollar range; no minimum number of trades; without the five busiest traders; counted from the day the report was filed (what a copycat could earn).
+- **Timing check:** the same shares bought on other days, within a year either side of the real trade. If members time purchases well, the real days should do better.
+- **Question 2: are purchases in industries their own committee oversees better than their other purchases?** Same committees, industries and matching as the stock-holdings work, with the person on the committee on the trade day. Compared within each person.
+- **What would count:** a range that excludes zero in the main measure and the same direction in the 3- and 6-month checks and the timing check.
+- **Known weakness:** prices come from a free copy of Yahoo Finance data on Hugging Face, which lacks most companies that were bought out or failed. The share of trades lost for that reason will be reported for purchases and sales separately. Good results by a few people could still be luck; no one will be ranked or named on the page as a suspect.
+- **Files:** Yahoo's data is for personal use, so the prices themselves are not put in the repository or shared.
+
 ## 2026-12-22: Ordinary households: result
 
 - **Members don't clearly gain more than households that started about as rich.** (a) Typical member -1.0 points a year against their wealth group (-2.5 to +0.3), 45% ahead. (b) All members added together ended with 0.88 of what household-like growth would give (0.79 to 0.98), which leans on the richest. The two measures don't both clear the bar, so "clearly behind" isn't a finding either.
