@@ -2,6 +2,12 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-22: Plain-language summary written
+
+- One-page write-up of the whole project, "Does Congress make people rich?": https://claude.ai/artifact/RbTUE8LT8zQTtPK64ztH23 (an editable doc, private to the owner until they share it). A copy is in Drive `processed` (`summary_2026-12-22.md`).
+- It covers what was studied, one table of questions and answers, outside income (from the 20-member pilot only), shares owned, limits and sources. No member is named.
+- **State of the project:** every planned question is answered. Optional: read the 688 paper trade reports; extend the outside-income breakdown from 20 members to all 315; second check of the six pilot scans typed in by eye.
+
 ## 2026-12-22: Stock trades: result
 
 - **No sign that members as a group trade on an edge.** Main measure: purchases beat sales by +1.1 points over 12 months (-1.7 to +3.9; 56 people with 10 or more of each; middle person -0.1). It doesn't meet the bar set in advance: the range includes zero and the 1-, 3- and 6-month checks lean slightly the other way (-0.2, -0.1, -0.2).
