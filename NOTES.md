@@ -2,6 +2,20 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-23: Outside income, all 315 people: result
+
+- **Typical outside income: $63,183 a year** (typical lowest figure $42,411, highest $94,600). 85% have over $1,000. It tops the $174,000 salary for 35% on the middle figure and 24% surely.
+- **Share of the dollars:** investments 48%, own businesses 33%, rent, property and farms 16%, books 1%, pensions 1%, speeches and other jobs under 1%. Without the 10 highest people: 47%, 22%, 26%, 2%, 2%.
+- **People with over $1,000:** investments 197, rent and property 127, businesses 73, pensions 50, books 20, other jobs 16, speeches 4 (three are a spouse's; members can't keep fees). 48 people have nothing over $1,000.
+- **Very concentrated:** the 10 highest people have 52% of the total, about $284 million ($104 to $464 million).
+- **Parties:** typical Republican $77,127, Democrat $62,357; rank chance 0.19, so no clear gap.
+- **First against last report** (265 people, 2025 dollars, typically 6 years apart): typical change -$792 (-$6,124 to $0). Outside income didn't clearly rise.
+- **Family money can't be measured.** 19 people (6%) get $500 or more from an inherited account or a family or irrevocable trust; some of those trusts may be their own. The rule was tightened after a first pass counted index funds with "Trust" in the name. 47% list a spouse's job.
+- **Checked:** 24 random lines against the reports, no mistakes; all 283 lines of $400,000 or more read by hand (this fixed hedge funds counted as businesses, three book deals and some rental companies); the 15 people also in the pilot match its figures exactly.
+- **Weak point:** "$100,001 - $1,000,000" is a very wide range and drives the totals. Reading ranges at their geometric middle gives $58,649 and the same shares within 2 points.
+- Script: `scripts/outside_income.py`. Chart page (new section, and in the member lookup) and the summary doc updated. In Drive `processed`: `full350_outside_income.txt` and `.csv`, `full350_income_lines.csv`, `summary_2026-12-23.md`.
+- **Next (optional):** the 688 paper trade reports; a second check of the six pilot scans typed in by eye.
+
 ## 2026-12-23: Rules for outside income, all 315 people (set before adding up any result)
 
 - **Question (the owner's first one):** apart from the $174,000 federal salary, where does members' money come from?

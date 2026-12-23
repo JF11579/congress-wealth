@@ -84,6 +84,11 @@ li{margin-bottom:8px;max-width:72ch}ul{padding-left:20px}footer{padding:0 0 48px
 <h3>Regions, each against the rest of the country</h3>
 <div id="regs"></div>
 
+<h2>Investments, property and businesses bring in most of their other money</h2>
+<p>Yearly income apart from the $174,000 federal salary, before tax, from each person's last report. The typical person had about __OUTMID__, and __OUTANY__ had more than $1,000. For __OUTTOP__ it came to more than the salary on the best estimate, and for __OUTSURE__ even at the lowest figures.</p>
+<div class="two"><div><h3>People with over $1,000 from each source</h3><div id="who_has"></div></div><div><h3>Share of all the dollars</h3><div id="dollars"></div></div></div>
+<p class="sm" style="margin-top:14px">The 10 people with the most outside income have __OUTTEN__ of the dollars. Members can't keep speaking fees, so the few speeches here are mostly a spouse's. A spouse's investments and businesses are included, but not a spouse's pay, which usually has no stated amount: __SPJOB__ list a spouse's job. Money inside retirement accounts and withdrawals from them are left out. Each person counts for one year, so a big sale can make that year unusual. Outside income didn't clearly change between people's first and last reports, or differ clearly between the parties. Reports don't say what was inherited or given.</p>
+
 <h2>Apple and Microsoft are the most widely held shares</h2>
 <p>Number of members, out of __M__ with a readable last report, who own shares directly, including through a spouse or dependent child. Funds aren't counted: __FUNDS__ members own at least one.</p>
 <div class="two"><div><h3>Most widely held companies</h3><div id="firms"></div></div><div><h3>Industries</h3><div id="inds"></div></div></div>
@@ -145,8 +150,8 @@ $(id).innerHTML=`<div class="r ax" style="border:0"><span></span><div class="t">
 range('gaps',D.gaps);range('regs',D.regs);range('house',D.house);range('trades',D.trades);
 {const x=v=>(v+12)/12*100,T=[-12,-9,-6,-3,0],g=T.map(v=>`<s class="${v?'':'z'}" style="left:${x(v)}%"></s>`).join('');
 $('inc').innerHTML=`<div class="r ax" style="border:0"><span>State income</span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v?'−'+-v:0}</span>`).join('')}</div><span class="v">Typical</span></div>`+D.inc.map(q=>`<div class="r"><div>${E(q.n)}<small>${q.k} people</small></div><div class="t">${g}<em style="left:${x(q.m)}%;width:${100-x(q.m)}%;height:12px;top:5px;border-radius:4px 0 0 4px;background:var(--blue)"></em></div><div class="v">${S(q.m)}</div></div>`).join('')}
-const bars=(a,id)=>{const m=Math.max(...a.map(q=>q[1]));$(id).innerHTML=a.map(q=>`<div class="b"><span>${E(q[0])}</span><i style="width:${q[1]/m*100}%"></i><span>${q[1]}</span></div>`).join('')};
-bars(D.firms,'firms');bars(D.inds,'inds');
+const bars=(a,id,u='')=>{const m=Math.max(...a.map(q=>q[1]));$(id).innerHTML=a.map(q=>`<div class="b"><span>${E(q[0])}</span><i style="width:${q[1]/m*100}%"></i><span>${u&&!q[1]?'<1':q[1]}${u}</span></div>`).join('')};
+bars(D.firms,'firms');bars(D.inds,'inds');bars(D.src,'who_has');bars(D.usd,'dollars','%');
 {const x=v=>v*2,T=[0,10,20,30,40,50],g=T.map(v=>`<s style="left:${x(v)}%"></s>`).join('');
 $('own').innerHTML=`<div class="r ax" style="border:0"><span></span><div class="t">${T.map(v=>`<span style="left:${x(v)}%">${v}%</span>`).join('')}</div><span class="v">On / not on</span></div>`+D.own.map(q=>`<div class="r"><div>${E(q.n)}<small>${E(q.i)}</small></div><div class="t">${g}<em style="left:${x(Math.min(q.a,q.b))}%;width:${x(Math.abs(q.a-q.b))}%"></em><i class="o" style="left:${x(q.b)}%"></i><i style="left:${x(q.a)}%"></i></div><div class="v">${q.a}% / ${q.b}%<small>${q.k} of ${q.t} on it</small></div></div>`).join('')}
 // table
@@ -164,14 +169,19 @@ const card=()=>{const q=$('who').value.trim().toLowerCase(),f=q?P.filter(p=>full
  c.innerHTML=`<div class="s"><div><b>${M(p.a[1])}</b><span>net worth in ${p.y[0]}<br>could be ${M(p.a[0])} to ${M(p.a[2])}</span></div><div><b>${M(p.z[1])}</b><span>net worth in ${p.y[1]}<br>could be ${M(p.z[0])} to ${M(p.z[2])}</span></div><div><b>${p.a[1]>0?M(p.a[1]*p.m):'–'}</b><span>if the starting amount had matched the market<br>${V[p.v]+(p.v=='overlap'?': the ranges are too wide':'')}</span></div></div>`
  +(t?`<h3>What they owned in ${p.y[1]}</h3><div class="mix">${p.c.map((v,i)=>v/t>.004?`<i style="width:${v/t*100}%;background:var(--${C[i]})"></i>`:'').join('')}</div><div class="key">${p.c.map((v,i)=>v?`<span><i style="background:var(--${C[i]})"></i>${E(D.cats[i])} ${M(v)}</span>`:'').join('')}</div>`:'<p>The last report lists no assets that count here.</p>')
  +(p.d?`<p style="margin-top:10px">Debts counted: ${M(p.d)}</p>`:'')
- +(p.f.length?`<h3>Company shares</h3><p>${p.k} ${p.k==1?'company':'companies'}${p.k>p.f.length?', the largest being':':'} ${p.f.map(E).join(', ')}.</p>`:'')};
+ +(p.f.length?`<h3>Company shares</h3><p>${p.k} ${p.k==1?'company':'companies'}${p.k>p.f.length?', the largest being':':'} ${p.f.map(E).join(', ')}.</p>`:'')
+ +(p.o?`<h3>Income in ${p.y[1]} apart from the federal salary</h3><p>${p.o[1]>1000?`About ${M(p.o[1])} (could be ${M(p.o[0])} to ${M(p.o[2])}), most of it from ${E(p.o[3])}.`:'Little or none with a stated amount.'}</p>`:'')};
 $('who').addEventListener('input',card);$('who').value='__FIRST__';card();$('who').addEventListener('focus',e=>e.target.select())}
 </script></body></html>'''
 
 
+SOURCE = {"Investments": "investments", "Rent, property and farms": "rent, property and farms", "Own businesses": "businesses", "Books": "books", "Speeches": "speeches",
+          "Pensions and Social Security": "pensions or Social Security", "Other jobs": "other jobs"}
+
+
 def main(folder, cohort_csv, output):
     people = {r["bioguide"]: r for r in csv.DictReader(open(cohort_csv))}
-    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings", "region_comparison", "state_income_checks", "household_comparison", "trade_comparison")}
+    text = {k: open(f"{folder}/full350_{k}.txt").read() for k in ("party_comparison", "committee_comparison", "stock_holdings", "region_comparison", "state_income_checks", "household_comparison", "trade_comparison", "outside_income")}
     mix, debts = defaultdict(lambda: [0] * len(CATS)), Counter()
     for r in csv.DictReader(open(f"{folder}/cohort_lines.csv")):
         if r["end"] == "last" and r["counted"] == "True":
@@ -180,6 +190,7 @@ def main(folder, cohort_csv, output):
             else:
                 debts[r["bioguide"]] += value(r["value"])
     shares = defaultdict(Counter)
+    extra = {r["bioguide"]: [int(r["outside_low"]), int(r["outside_mid"]), int(r["outside_high"]), SOURCE.get(r["largest"], "")] for r in csv.DictReader(open(f"{folder}/full350_outside_income.csv"))}
     for r in csv.DictReader(open(f"{folder}/full350_company_shares.csv")):
         shares[r["bioguide"]][r["company"]] += value(r["value"])
     out = []
@@ -187,7 +198,7 @@ def main(folder, cohort_csv, output):
         b, p = r["bioguide"], people[r["bioguide"]]
         ok = b not in UNUSABLE and float(r["start_mid"]) >= FLOOR
         num = lambda e: [round(float(r[f"{e}_{k}"])) for k in ("low", "mid", "high")]
-        out.append(dict(n=f'{p["last"]}, {p["nickname"] or p["first"]}', p=p["party"], s=p["state"], y=[int(r["first_year"]), int(r["last_year"])],
+        out.append(dict(o=extra[r["bioguide"]], n=f'{p["last"]}, {p["nickname"] or p["first"]}', p=p["party"], s=p["state"], y=[int(r["first_year"]), int(r["last_year"])],
                         a=num("start"), z=num("end"), m=float(r["market_multiple"]), g=round(growth(r), 2) if ok else None, v=r["vs_market"],
                         c=[round(v) for v in mix[b]], d=round(debts[b]), f=[c for c, _ in shares[b].most_common(8)], k=len(shares[b]), x=int(b in UNUSABLE),
                         real=growth({**r, "market_multiple": r["inflation_multiple"]}) if ok else None))
@@ -229,19 +240,24 @@ def main(folder, cohort_csv, output):
     trades = [dict(n=n, d=f"{m[1]} people", m=float(m[2]), l=float(m[3]), h=float(m[4])) for k, n in rows.items()
               for m in [re.search(re.escape(k) + r": (\d+) people, average ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", tr)]]
     pool = re.search(r"pooled: .*gap ([+-][\d.]+) \(([+-][\d.]+) to ([+-][\d.]+)\)", tr)
+    oi = text["outside_income"]
+    src = [(m[1], int(m[2]), int(m[3])) for m in re.finditer(r"\n  ([A-Z][^:\n]+): (\d+) \(\d+%\) \| \d+ \| (\d+)% \|", oi)]
+    assert len(src) == 7
+    of = lambda pat: re.search(pat, oi)[1]
     slope = re.search(r"per \$10,000 of state income:" + triple, text["region_comparison"])
     first = next(p for p in out if p["n"].startswith("Suozzi")) if any(p["n"].startswith("Suozzi") for p in out) else out[0]
     sign = lambda v: f"{v:+.1f}".replace("-", "−")
     cases = sum(1 for _ in csv.DictReader(open(f"{folder}/full350_committee_share_matches.csv")))
     fill = dict(N=len(out), MED=sign(med(g)), REAL=sign(real) + "%", AHEAD=f"{sum(v > 0 for v in g) / len(g):.0%}", G=sum(p["g"] is not None and p["p"] != "Independent" for p in out),
                 SHARES=re.search(r"listed company: \d+ \((\d+%)\)", st)[1], M=re.search(r"^(\d+) members", st)[1], FUNDS=re.search(r"own a fund: (\d+)", st)[1],
-                CASES=cases, TRADERS=trades[-1]["d"], POOL=sign(float(pool[1])), POLO=sign(float(pool[2])), POHI=sign(float(pool[3])),
+                CASES=cases, OUTMID=f'${round(int(of(r"typical outside income: .([\d,]+)").replace(",", "")), -3):,}', OUTANY=of(r"over \$1,000: \d+ \((\d+%)"), OUTTOP=of(r"salary: \d+ \((\d+%)\) at the middle"),
+                OUTSURE=of(r"middle, \d+ \((\d+%)\) surely"), OUTTEN=of(r"highest people have (\d+%)"), SPJOB=of(r"job listed: \d+ \((\d+%)"), TRADERS=trades[-1]["d"], POOL=sign(float(pool[1])), POLO=sign(float(pool[2])), POHI=sign(float(pool[3])),
                 BUSY=re.search(r"made (\d+%)", tr)[1], BUYS=f'{int(re.search(r"purchases: (\d+) used", tr)[1]):,}', SELLS=f'{int(re.search(r"sales: (\d+) used", tr)[1]):,}', **{k: f"{float(ratio[i]):.0%}" for i, k in ((1, "RATIO"), (2, "RLO"), (3, "RHI"))}, SLOPE=sign(float(slope[1])), SLO=sign(float(slope[2])), SHI=sign(float(slope[3])), PLO=sign(gaps[0]["l"]), PHI=sign(gaps[0]["h"]), TODAY=f"{date.today():%B} {date.today().day}, {date.today().year}",
                 FIRST=f'{first["n"]} ({first["p"][0]}-{first["s"]})')
     page = TEMPLATE
     for k, v in fill.items():
         page = page.replace(f"__{k}__", str(v))
-    data = json.dumps(dict(people=out, gaps=gaps, regs=regs, house=house, trades=trades, inc=inc, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(dict(people=out, gaps=gaps, regs=regs, house=house, trades=trades, src=sorted(([a, b] for a, b, c in src), key=lambda q: -q[1]), usd=sorted(([a, c] for a, b, c in src), key=lambda q: -q[1]), inc=inc, firms=firms, inds=inds, own=own, cats=CATS), separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     open(output, "w").write(page.replace("__DATA__", data))
     print(len(page) + len(data), "characters;", fill)
 
