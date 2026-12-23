@@ -2,6 +2,12 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-23: Brief report and Reports folder
+
+- Wrote a four-page report covering every area: wealth growth, outside income, party and committees, states, stocks owned, trades, limits. Editable version: https://claude.ai/artifact/8uYvkcpnxghNngcv5BPgg8 (private). No member is named. No new results; all figures come from the entries below.
+- New Drive folder `Politics/CongressWealth/Reports` holds the PDF and Word copies. Put later reports there.
+- **Next (optional):** unchanged from the entry below.
+
 ## 2026-12-23: Outside income, all 315 people: result
 
 - **Typical outside income: $63,183 a year** (typical lowest figure $42,411, highest $94,600). 85% have over $1,000. It tops the $174,000 salary for 35% on the middle figure and 24% surely.
