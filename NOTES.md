@@ -2,6 +2,19 @@
 
 Newest entries first. Each entry: what was done, what was decided and why, what is next.
 
+## 2026-12-23: Rules for outside income, all 315 people (set before adding up any result)
+
+- **Question (the owner's first one):** apart from the $174,000 federal salary, where does members' money come from?
+- **Report used:** each person's last readable yearly report, the same one as in the net worth study. All cover a full calendar year. It is one year per person, so a single large sale can make someone's year unusual.
+- **Sources:** (1) investments: interest, dividends, capital gains, fund and trust income; (2) rent, property and farms, including oil, gas and mineral royalties; (3) own businesses and partnerships; (4) books; (5) speeches and appearances; (6) pensions and Social Security; (7) other jobs with a stated amount.
+- **Left out:** the federal salary; money earned inside retirement accounts; withdrawals and rollovers of someone's own retirement savings; fees paid to charity; income from holdings already left out as listed twice.
+- **Spouses:** a spouse's investment, rent and business income is in the total, as reports state it. Spouses' pay usually has no amount: it is left out, and the number of people whose spouse has a job listed is reported instead.
+- **Ranges:** low, middle and high as before. "Over" amounts count at their lowest figure.
+- **Shown:** share of people with any outside income over $1,000; the typical (middle) amount; share above $174,000, on the middle figure and surely (lowest figure); each person's largest source; each source's share of all the dollars, and how much of that comes from the 10 highest people.
+- **Two comparisons, both descriptive:** Republicans and Democrats (middle amount, rank test); and the first report against the last, in 2025 dollars, for people whose first report covers a year spent fully in Congress.
+- **"Family money":** reports don't say how something was acquired. Only lines naming a trust, an estate or an inheritance are counted, as a number of people, not an amount.
+- **Checks:** a random sample of lines and totals against the reports; the largest incomes read by hand, because one mistake there would move the shares.
+
 ## 2026-12-22: Plain-language summary written
 
 - One-page write-up of the whole project, "Does Congress make people rich?": https://claude.ai/artifact/RbTUE8LT8zQTtPK64ztH23 (an editable doc, private to the owner until they share it). A copy is in Drive `processed` (`summary_2026-12-22.md`).
